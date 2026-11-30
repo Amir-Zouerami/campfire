@@ -70,9 +70,15 @@ export function ListRow(props: ListRowProps): ReactElement {
 /**
  * ListRows is the ruled list container for ListRow items.
  */
-export function ListRows(props: { readonly children: ReactNode; readonly label?: string }): ReactElement {
+export function ListRows(props: { readonly children: ReactNode; readonly label?: string; readonly scroll?: boolean }): ReactElement {
 	return (
-		<ul aria-label={props.label} className="cf:m-0 cf:flex cf:list-none cf:flex-col cf:border-t cf:border-line cf:p-0">
+		<ul
+			aria-label={props.label}
+			className={cn(
+				'cf:m-0 cf:flex cf:list-none cf:flex-col cf:border-t cf:border-line cf:p-0',
+				props.scroll === true && 'cf:max-h-56 cf:overflow-y-auto',
+			)}
+		>
 			{props.children}
 		</ul>
 	);

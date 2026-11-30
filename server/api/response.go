@@ -823,3 +823,12 @@ func WritePurgeWorkspaceData(w http.ResponseWriter, statusCode int, payload Purg
 		return encoder.Encode(payload)
 	}, "failed to encode data-retention purge response")
 }
+
+/*
+WriteDeleteTasks writes the delete-tasks response.
+*/
+func WriteDeleteTasks(w http.ResponseWriter, statusCode int, payload DeleteTasksResponse) {
+	writeResponse(w, statusCode, func(encoder *json.Encoder) error {
+		return encoder.Encode(payload)
+	}, "failed to encode delete-tasks response")
+}

@@ -82,6 +82,29 @@ type DeleteTimeEntryInput struct {
 }
 
 /*
+DeleteMyTasksInput lists current-user tasks to delete permanently.
+*/
+type DeleteMyTasksInput struct {
+	ActorUserID       string
+	WorkspaceID       string
+	TaskIDs           []string
+	IncludeTimeLogged bool
+}
+
+/*
+DeleteMyTasksResult reports how many tasks were deleted and how many were kept.
+*/
+type DeleteMyTasksResult struct {
+	Deleted int
+	Kept    int
+}
+
+/*
+maxTasksPerDelete bounds one delete request.
+*/
+const maxTasksPerDelete = 10000
+
+/*
 TaskService owns task and time-entry business rules.
 */
 type TaskService struct {
@@ -272,6 +295,54 @@ func (s *TaskService) UpdateTask(
 	}
 
 	return updated, nil
+}
+
+/*
+DeleteMyTasks permanently deletes tasks owned by the current user.
+*/
+func (s *TaskService) DeleteMyTasks(
+	ctx context.Context,
+	input DeleteMyTasksInput,
+) (*DeleteMyTasksResult, error) {
+	cleanActorUserID := strings.TrimSpace(input.ActorUserID)
+	if cleanActorUserID == "" {
+		return nil, NewError(ErrorCodePermissionDenied, "You must be signed in to delete tasks.")
+	}
+
+	workspaceID, err := s.requireWorkspace(ctx, input.WorkspaceID)
+	if err != nil {
+		return nil, err
+	}
+
+	seen := map[domain.ID]bool{}
+	taskIDs := []domain.ID{}
+	for _, value := range input.TaskIDs {
+		id := domain.ID(strings.TrimSpace(value))
+		if id.String() == "" || seen[id] {
+			continue
+		}
+		seen[id] = true
+		taskIDs = append(taskIDs, id)
+	}
+
+	if len(taskIDs) == 0 {
+		return nil, NewError(ErrorCodeValidationFailed, "Choose at least one task to delete.")
+	}
+	if len(taskIDs) > maxTasksPerDelete {
+		return nil, NewError(ErrorCodeValidationFailed, "Too many tasks at once. Choose a shorter date range.")
+	}
+
+	deleted, err := s.taskStore.DeleteTasks(ctx, store.DeleteTasksParams{
+		WorkspaceID:       workspaceID,
+		UserID:            cleanActorUserID,
+		TaskIDs:           taskIDs,
+		IncludeTimeLogged: input.IncludeTimeLogged,
+	})
+	if err != nil {
+		return nil, NewError(ErrorCodeInternal, "Could not delete tasks.")
+	}
+
+	return &DeleteMyTasksResult{Deleted: deleted, Kept: len(taskIDs) - deleted}, nil
 }
 
 /*

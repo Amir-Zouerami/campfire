@@ -1,11 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { createTask, listMyTasks, updateTask } from '@/shared/api';
+import { createTask, deleteTasks, listMyTasks, updateTask } from '@/shared/api';
 import type { TranslationKey } from '@/shared/i18n';
 import type { QueryKey } from '@/shared/query/keys';
 import { workspaceKey } from '@/shared/query/keys';
 import { useWorkspaceID } from '@/shared/session';
-import type { CreateTaskRequest } from '@/shared/types/api';
+import type { CreateTaskRequest, DeleteTasksRequest } from '@/shared/types/api';
 import type { Task } from '@/shared/types/domain';
 
 /**
@@ -114,8 +114,9 @@ export function taskStatusTone(status: Task['status']): 'teal' | 'rose' | 'blue'
 }
 
 /**
- * useTaskMutations returns the create and change-status mutations, which refresh every task and
- * time list afterwards. Removing a task archives it so its logged time and history stay intact.
+ * useTaskMutations returns the create, change-status and delete mutations, which refresh every
+ * task and time list afterwards. Removing one task archives it so its logged time and history stay
+ * intact; `remove` deletes permanently.
  */
 export function useTaskMutations() {
 	const workspaceID = useWorkspaceID();
@@ -140,5 +141,10 @@ export function useTaskMutations() {
 		onSuccess: refresh,
 	});
 
-	return { create, changeStatus };
+	const remove = useMutation({
+		mutationFn: (request: DeleteTasksRequest) => deleteTasks(workspaceID, request),
+		onSuccess: refresh,
+	});
+
+	return { create, changeStatus, remove };
 }

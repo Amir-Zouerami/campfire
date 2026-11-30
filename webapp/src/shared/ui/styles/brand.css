@@ -1,0 +1,79 @@
+/*
+ * Embers rising off the logo. Sizes are in pixels because Mattermost sets `html` to 10px.
+ * The logo is not mirrored in right-to-left layouts, so `left` is deliberate.
+ */
+.cf-root .cf-embers {
+	position: absolute;
+	inset: -4.6px;
+	z-index: 1;
+	overflow: visible;
+	pointer-events: none;
+}
+
+.cf-root .cf-ember {
+	position: absolute;
+	left: 42%;
+	bottom: 33%;
+	width: 5.6px;
+	height: 5.6px;
+	border-radius: 9999px;
+	background: radial-gradient(circle, #fff7ed 0 18%, #fdba74 38%, rgb(249 115 22 / 0.82) 62%, transparent 78%);
+	box-shadow:
+		0 0 10px rgb(253 186 116 / 0.95),
+		0 0 24px rgb(249 115 22 / 0.68),
+		0 0 38px rgb(249 115 22 / 0.32);
+	filter: drop-shadow(0 0 16px rgb(251 146 60 / 0.34));
+	opacity: 0;
+	animation: cf-ember-rise 2.55s linear infinite;
+}
+
+.cf-root .cf-ember:nth-child(2) {
+	left: 53%;
+	bottom: 38%;
+	animation-delay: 0.42s;
+}
+
+.cf-root .cf-ember:nth-child(3) {
+	left: 47%;
+	bottom: 44%;
+	animation-delay: 0.94s;
+}
+
+.cf-root .cf-ember:nth-child(4) {
+	left: 58%;
+	bottom: 34%;
+	animation-delay: 1.42s;
+}
+
+@keyframes cf-ember-rise {
+	0% {
+		opacity: 0;
+		transform: translate3d(0, 2.5px, 0) scale(0.34);
+	}
+
+	15% {
+		opacity: 0.9;
+		transform: translate3d(0.4px, -2.5px, 0) scale(0.66);
+	}
+
+	45% {
+		opacity: 0.82;
+		transform: translate3d(1.2px, -8.5px, 0) scale(0.82);
+	}
+
+	73% {
+		opacity: 0.56;
+		transform: translate3d(-0.4px, -14.5px, 0) scale(0.55);
+	}
+
+	100% {
+		opacity: 0;
+		transform: translate3d(-2.2px, -21.5px, 0) scale(0.16);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cf-root .cf-ember {
+		animation: none;
+	}
+}

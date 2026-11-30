@@ -15,7 +15,7 @@
   <a href="https://github.com/Amir-Zouerami/campfire/releases">
     <img alt="Release" src="https://img.shields.io/github/v/release/Amir-Zouerami/campfire?label=Release&style=for-the-badge" />
   </a>
-  <img alt="Version" src="https://img.shields.io/badge/version-1.4.2-f0a85a?style=for-the-badge" />
+  <img alt="Version" src="https://img.shields.io/badge/version-1.5.0-f0a85a?style=for-the-badge" />
   <img alt="Mattermost" src="https://img.shields.io/badge/Mattermost-12%2B-2b2b2b?style=for-the-badge" />
   <img alt="Go" src="https://img.shields.io/badge/Go-Server-2b2b2b?style=for-the-badge" />
   <img alt="React" src="https://img.shields.io/badge/React-Webapp-2b2b2b?style=for-the-badge" />
@@ -200,6 +200,8 @@ Supported question behavior includes:
 Templates can be daily or weekly and can be attached to schedules.
 
 Work-item questions create tasks by default, and those tasks are what Campfire suggests while you type a later standup. Rows such as "none" are ignored, and private answers never become tasks or appear in CSV exports.
+
+Old tasks can be deleted in bulk from **My Tasks**, by the date they were last updated. Only your own tasks are deleted and standup submissions are never changed. Tasks with logged time are kept unless you choose to delete them together with that time.
 
 ---
 

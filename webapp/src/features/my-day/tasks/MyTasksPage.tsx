@@ -26,6 +26,7 @@ import type { DataColumn } from '@/shared/ui';
 import type { Task, TaskStatus } from '@/shared/types/domain';
 
 import { CreateTaskDialog } from './CreateTaskDialog';
+import { DeleteTasksDialog } from './DeleteTasksDialog';
 import { TASK_STATUSES, taskStatusKey, taskStatusTone, useMyTasks, useTaskMutations } from './tasks';
 
 type StatusFilter = TaskStatus | 'all';
@@ -54,6 +55,7 @@ export function MyTasksPage(): ReactElement {
 	const [query, setQuery] = useState('');
 	const [status, setStatus] = useState<StatusFilter>('all');
 	const [creating, setCreating] = useState(false);
+	const [cleaning, setCleaning] = useState(false);
 	const [removing, setRemoving] = useState<Task | null>(null);
 	const search = useDeferredValue(query);
 	const tasks = useMyTasks(includeArchived);
@@ -126,9 +128,14 @@ export function MyTasksPage(): ReactElement {
 				title={t('myDay.tasks.page.title')}
 				description={t('myDay.tasks.page.description')}
 				actions={
-					<Button icon={Plus} onClick={() => setCreating(true)}>
-						{t('myDay.tasks.action.newTask')}
-					</Button>
+					<Inline gap={2} wrap>
+						<Button icon={Trash2} variant="secondary" onClick={() => setCleaning(true)}>
+							{t('myDay.tasks.action.deleteOld')}
+						</Button>
+						<Button icon={Plus} onClick={() => setCreating(true)}>
+							{t('myDay.tasks.action.newTask')}
+						</Button>
+					</Inline>
 				}
 			/>
 
@@ -167,6 +174,7 @@ export function MyTasksPage(): ReactElement {
 			</QueryView>
 
 			<CreateTaskDialog open={creating} onClose={() => setCreating(false)} />
+			{cleaning && <DeleteTasksDialog onClose={() => setCleaning(false)} />}
 			<ConfirmDialog
 				open={removing !== null}
 				title={t('myDay.tasks.action.removeTask')}

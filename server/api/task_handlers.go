@@ -155,6 +155,63 @@ func handleUpdateTask(
 }
 
 /*
+handleDeleteMyTasks handles permanently deleting current-user tasks.
+*/
+func handleDeleteMyTasks(
+	log logger.Logger,
+	mm mattermost.Client,
+	taskService *service.TaskService,
+	auditService *service.AuditService,
+) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		user, ok := loadCurrentUser(w, r, log, mm)
+		if !ok {
+			return
+		}
+
+		workspaceID := strings.TrimSpace(chi.URLParam(r, "workspaceID"))
+
+		var request DeleteTasksRequest
+		if err := json.NewDecoder(r.Body).Decode(&request); err != nil {
+			WriteError(w, http.StatusBadRequest, "invalid_request", "Request body must be valid JSON.")
+			return
+		}
+
+		result, err := taskService.DeleteMyTasks(r.Context(), service.DeleteMyTasksInput{
+			ActorUserID:       user.ID,
+			WorkspaceID:       workspaceID,
+			TaskIDs:           request.TaskIDs,
+			IncludeTimeLogged: request.IncludeTimeLogged,
+		})
+		if err != nil {
+			logServiceError(log, err)
+			WriteServiceError(w, err)
+			return
+		}
+
+		recordAuditEvent(
+			r.Context(),
+			auditService,
+			workspaceID,
+			user.ID,
+			"tasks_deleted",
+			"task",
+			workspaceID,
+			map[string]string{
+				"deleted":             strconv.Itoa(result.Deleted),
+				"kept":                strconv.Itoa(result.Kept),
+				"include_time_logged": strconv.FormatBool(request.IncludeTimeLogged),
+			},
+		)
+
+		WriteDeleteTasks(w, http.StatusOK, DeleteTasksResponse{
+			Deleted: result.Deleted,
+			Kept:    result.Kept,
+		})
+	}
+}
+
+/*
 handleListMyTimeEntries handles listing current-user time entries.
 */
 func handleListMyTimeEntries(

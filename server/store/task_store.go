@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/amir-zouerami/campfire/server/domain"
@@ -42,6 +43,17 @@ type DeleteTimeEntryParams struct {
 }
 
 /*
+DeleteTasksParams identifies current-user tasks to delete permanently.
+*/
+type DeleteTasksParams struct {
+	WorkspaceID domain.ID
+	UserID      string
+	TaskIDs     []domain.ID
+	// IncludeTimeLogged also deletes tasks the user has logged time on, along with that time.
+	IncludeTimeLogged bool
+}
+
+/*
 TaskStore defines task and time-entry persistence operations.
 */
 type TaskStore interface {
@@ -57,6 +69,7 @@ type TaskStore interface {
 	UpdateTask(ctx context.Context, params UpdateTaskParams) (*domain.Task, error)
 	TouchTask(ctx context.Context, workspaceID domain.ID, taskID domain.ID, updatedAt time.Time) error
 	DeleteUnusedTask(ctx context.Context, workspaceID domain.ID, taskID domain.ID) error
+	DeleteTasks(ctx context.Context, params DeleteTasksParams) (int, error)
 
 	ListTimeEntriesByWorkspaceIDAndUserID(
 		ctx context.Context,
@@ -726,4 +739,68 @@ func (s *SQLTaskStore) DeleteUnusedTask(ctx context.Context, workspaceID domain.
 	}
 
 	return nil
+}
+
+/*
+DeleteTasks permanently deletes the user's own tasks and returns how many went.
+
+Time entries cascade with their task, so a task with logged time is kept unless
+the caller asks otherwise. A task holding someone else's time is always kept.
+Standup submissions and answers live in separate tables and are not touched.
+*/
+func (s *SQLTaskStore) DeleteTasks(ctx context.Context, params DeleteTasksParams) (int, error) {
+	const batchSize = 500
+
+	tx, err := s.db.BeginTxx(ctx, nil)
+	if err != nil {
+		return 0, fmt.Errorf("begin task delete: %w", err)
+	}
+	defer func() { _ = tx.Rollback() }()
+
+	deleted := 0
+	for batch := range slices.Chunk(params.TaskIDs, batchSize) {
+		ids := make([]string, 0, len(batch))
+		for _, id := range batch {
+			ids = append(ids, id.String())
+		}
+
+		protectedTime := ""
+		args := []interface{}{params.WorkspaceID.String(), params.UserID, ids}
+		if params.IncludeTimeLogged {
+			protectedTime = "AND campfire_time_entries.user_id <> ?"
+			args = append(args, params.UserID)
+		}
+
+		query, expanded, err := sqlx.In(fmt.Sprintf(`
+			DELETE FROM campfire_tasks
+			WHERE workspace_id = ?
+				AND user_id = ?
+				AND id IN (?)
+				AND NOT EXISTS (
+					SELECT 1 FROM campfire_time_entries
+					WHERE campfire_time_entries.task_id = campfire_tasks.id
+						%s
+				)
+		`, protectedTime), args...)
+		if err != nil {
+			return 0, fmt.Errorf("build task delete: %w", err)
+		}
+
+		result, err := tx.ExecContext(ctx, tx.Rebind(query), expanded...)
+		if err != nil {
+			return 0, fmt.Errorf("delete tasks: %w", err)
+		}
+
+		rows, err := result.RowsAffected()
+		if err != nil {
+			return 0, fmt.Errorf("read task delete result: %w", err)
+		}
+		deleted += int(rows)
+	}
+
+	if err := tx.Commit(); err != nil {
+		return 0, fmt.Errorf("commit task delete: %w", err)
+	}
+
+	return deleted, nil
 }

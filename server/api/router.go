@@ -346,6 +346,10 @@ func NewRouter(config RouterConfig) http.Handler {
 			"/workspaces/{workspaceID}/tasks",
 			handleCreateTask(config.Logger, config.Mattermost, config.TaskService, config.AuditService),
 		)
+		api.Post(
+			"/workspaces/{workspaceID}/tasks/delete",
+			handleDeleteMyTasks(config.Logger, config.Mattermost, config.TaskService, config.AuditService),
+		)
 		api.Put(
 			"/workspaces/{workspaceID}/tasks/{taskID}",
 			handleUpdateTask(config.Logger, config.Mattermost, config.TaskService, config.AuditService),
@@ -647,7 +651,7 @@ func handleHealth(log logger.Logger) http.HandlerFunc {
 		WriteHealth(w, http.StatusOK, HealthResponse{
 			Status:  "ok",
 			Product: "Campfire",
-			Version: "1.4.2",
+			Version: "1.5.0",
 		})
 	}
 }

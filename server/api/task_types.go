@@ -89,6 +89,22 @@ type UpdateTaskResponse struct {
 }
 
 /*
+DeleteTasksRequest is accepted by POST /workspaces/{workspaceID}/tasks/delete.
+*/
+type DeleteTasksRequest struct {
+	TaskIDs           []string `json:"taskIds"`
+	IncludeTimeLogged bool     `json:"includeTimeLogged"`
+}
+
+/*
+DeleteTasksResponse is returned by POST /workspaces/{workspaceID}/tasks/delete.
+*/
+type DeleteTasksResponse struct {
+	Deleted int `json:"deleted"`
+	Kept    int `json:"kept"`
+}
+
+/*
 ListMyTimeEntriesResponse is returned by GET /workspaces/{workspaceID}/time-entries/my.
 */
 type ListMyTimeEntriesResponse struct {

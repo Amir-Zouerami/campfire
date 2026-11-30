@@ -994,3 +994,19 @@ export type GetGlobalTimeReportSummaryResponse = {
 export type GetGlobalLeaveReportSummaryResponse = {
 	readonly summary: GlobalLeaveReportSummary;
 };
+
+/**
+ * DeleteTasksRequest is accepted by POST /workspaces/{workspaceID}/tasks/delete.
+ */
+export type DeleteTasksRequest = {
+	readonly taskIds: readonly string[];
+	readonly includeTimeLogged: boolean;
+};
+
+/**
+ * DeleteTasksResponse is returned by POST /workspaces/{workspaceID}/tasks/delete.
+ */
+export type DeleteTasksResponse = {
+	readonly deleted: number;
+	readonly kept: number;
+};
