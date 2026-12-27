@@ -53,10 +53,10 @@ export function Field(props: FieldProps): ReactElement {
 	};
 
 	const caption = (
-		<span dir="auto" className="cf:text-sm cf:font-bold cf:text-ink">
+		<span dir="auto" className="cf:text-[12.5px] cf:font-semibold cf:text-muted">
 			{props.label}
 			{props.required === true && (
-				<span aria-hidden="true" className="cf:ms-1 cf:text-rose">
+				<span aria-hidden="true" className="cf:ms-1 cf:text-danger">
 					*
 				</span>
 			)}
@@ -73,7 +73,7 @@ export function Field(props: FieldProps): ReactElement {
 				{props.group === true ? <span id={`${baseID}-label`}>{caption}</span> : <label htmlFor={inputID}>{caption}</label>}
 				{props.description !== undefined && (
 					<span id={descriptionID}>
-						<Text size="sm" tone="muted" userContent>
+						<Text size="xs" tone="muted" userContent>
 							{props.description}
 						</Text>
 					</span>
@@ -81,7 +81,7 @@ export function Field(props: FieldProps): ReactElement {
 				{props.children}
 				{props.error !== undefined && (
 					<span id={errorID} role="alert">
-						<Text size="sm" tone="danger" weight="medium">
+						<Text size="xs" tone="danger">
 							{props.error}
 						</Text>
 					</span>

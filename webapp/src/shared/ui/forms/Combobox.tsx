@@ -69,7 +69,12 @@ export function Combobox(props: ComboboxProps): ReactElement {
 				}
 			}}
 		>
-			<BaseCombobox.InputGroup className={cn(CONTROL_CLASS, 'cf:flex cf:h-11 cf:items-center cf:gap-1 cf:p-0 cf:ps-3.5 cf:pe-1')}>
+			<BaseCombobox.InputGroup
+				className={cn(
+					CONTROL_CLASS,
+					'cf:flex cf:h-[38px] cf:items-center cf:gap-1 cf:p-0 cf:ps-3 cf:pe-1 cf:focus-within:border-accent cf:focus-within:shadow-ring',
+				)}
+			>
 				<BaseCombobox.Input
 					id={control.id}
 					aria-describedby={control['aria-describedby']}
@@ -134,18 +139,21 @@ export function MultiCombobox(props: MultiComboboxProps): ReactElement {
 			}}
 		>
 			<BaseCombobox.InputGroup
-				className={cn(CONTROL_CLASS, 'cf:flex cf:min-h-11 cf:cursor-text cf:flex-wrap cf:items-center cf:gap-1.5 cf:py-1.5')}
+				className={cn(
+					CONTROL_CLASS,
+					'cf:flex cf:min-h-[38px] cf:cursor-text cf:flex-wrap cf:items-center cf:gap-1.5 cf:py-1.5 cf:focus-within:border-accent cf:focus-within:shadow-ring',
+				)}
 			>
 				<BaseCombobox.Chips className="cf:flex cf:w-full cf:flex-wrap cf:items-center cf:gap-1.5">
 					{selected.map(option => (
 						<BaseCombobox.Chip
 							key={option.value}
-							className="cf:flex cf:items-center cf:gap-1.5 cf:rounded-md cf:bg-sunken cf:py-0.5 cf:ps-2 cf:pe-0.5 cf:text-[13px] cf:font-medium cf:text-ink"
+							className="cf:flex cf:items-center cf:gap-1.5 cf:h-[26px] cf:rounded-lg cf:bg-surface cf:ps-2.5 cf:pe-1 cf:text-[12.5px] cf:font-semibold cf:text-ink"
 						>
 							{option.label}
 							<BaseCombobox.ChipRemove
 								aria-label={t('common.clear')}
-								className="cf:m-0 cf:grid cf:size-5 cf:cursor-pointer cf:appearance-none cf:place-items-center cf:rounded cf:border-0 cf:bg-transparent cf:p-0 cf:text-muted cf:hover:bg-line"
+								className="cf:m-0 cf:grid cf:size-[18px] cf:cursor-pointer cf:appearance-none cf:place-items-center cf:rounded-[5px] cf:border-0 cf:bg-transparent cf:p-0 cf:text-muted cf:hover:bg-line-strong cf:hover:text-ink"
 							>
 								<Icon icon={X} size="xs" />
 							</BaseCombobox.ChipRemove>
@@ -193,11 +201,11 @@ function ComboboxPopup(props: { readonly loading: boolean; readonly emptyText: s
 							<BaseCombobox.Item
 								key={option.value}
 								value={option}
-								className="cf:flex cf:cursor-pointer cf:items-center cf:gap-3 cf:rounded-lg cf:px-2.5 cf:py-2 cf:outline-none cf:select-none cf:data-highlighted:bg-sunken"
+								className="cf:flex cf:cursor-pointer cf:items-center cf:gap-3 cf:rounded-lg cf:px-2.5 cf:py-2 cf:outline-none cf:select-none cf:data-highlighted:bg-sunken cf:data-selected:text-accent-ink"
 							>
 								{option.avatarUserID !== undefined && <Avatar name={option.label} userID={option.avatarUserID} size="sm" />}
 								<span className="cf:flex cf:min-w-0 cf:flex-1 cf:flex-col">
-									<span className="cf:truncate cf:text-sm cf:font-medium" dir="auto">
+									<span className="cf:truncate cf:text-[13px] cf:font-semibold" dir="auto">
 										{option.label}
 									</span>
 									{option.description !== undefined && (
@@ -206,7 +214,7 @@ function ComboboxPopup(props: { readonly loading: boolean; readonly emptyText: s
 										</span>
 									)}
 								</span>
-								<BaseCombobox.ItemIndicator className="cf:text-ink">
+								<BaseCombobox.ItemIndicator className="cf:text-accent">
 									<Icon icon={Check} size="sm" />
 								</BaseCombobox.ItemIndicator>
 							</BaseCombobox.Item>

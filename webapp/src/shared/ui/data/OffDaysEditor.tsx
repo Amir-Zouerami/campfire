@@ -60,7 +60,7 @@ type OffDaysEditorProps = {
  * organization-wide calendar are the same task with different data, so they share this editor.
  */
 export function OffDaysEditor(props: OffDaysEditorProps): ReactElement {
-	const { formatTimestamp } = useI18n();
+	const { formatDate, formatTimestamp } = useI18n();
 	const { labels } = props;
 	const [date, setDate] = useState(props.today);
 	const [name, setName] = useState('');
@@ -138,7 +138,7 @@ export function OffDaysEditor(props: OffDaysEditorProps): ReactElement {
 							<ListRow
 								key={day.id}
 								title={<span dir="auto">{day.label}</span>}
-								subtitle={`${day.date} · ${labels.created(formatTimestamp(day.createdAt))}`}
+								subtitle={`${formatDate(day.date)} · ${labels.created(formatTimestamp(day.createdAt))}`}
 								trailing={
 									<>
 										<Tag tone={day.date < props.today ? 'neutral' : 'blue'}>{day.date < props.today ? labels.past : labels.upcoming}</Tag>

@@ -197,7 +197,7 @@ function RoleGroups(props: { readonly workspaceID: string; readonly overview: Wo
 								description={t('settings.roles.group.empty.description')}
 							/>
 						) : (
-							<ListRows label={title}>
+							<ListRows scroll="tall" label={title}>
 								{group.userIDs.map(userID => (
 									<ListRow
 										key={userID}

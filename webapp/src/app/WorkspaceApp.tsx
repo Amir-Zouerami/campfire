@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 
-import { useI18n } from '@/shared/i18n';
+import { I18nProvider, useI18n } from '@/shared/i18n';
 import { weekStartFor } from '@/shared/lib/date';
 import { WorkspaceSessionProvider } from '@/shared/session';
 import { UiSettingsProvider } from '@/shared/ui';
@@ -33,9 +33,11 @@ export function WorkspaceApp(props: WorkspaceAppProps): ReactElement {
 		<WorkspaceSessionProvider
 			value={{ workspace: props.workspace, capabilities: props.capabilities, user: props.me.user, isSystemAdmin: props.me.isSystemAdmin }}
 		>
-			<UiSettingsProvider value={settings}>
-				<WorkspaceShell onClose={props.onClose} key={props.workspace.id} />
-			</UiSettingsProvider>
+			<I18nProvider language={language} calendar={props.workspace.timezone === 'Asia/Tehran' ? 'persian' : undefined}>
+				<UiSettingsProvider value={settings}>
+					<WorkspaceShell onClose={props.onClose} key={props.workspace.id} />
+				</UiSettingsProvider>
+			</I18nProvider>
 		</WorkspaceSessionProvider>
 	);
 }

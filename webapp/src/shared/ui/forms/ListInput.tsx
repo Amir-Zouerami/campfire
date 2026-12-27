@@ -116,7 +116,7 @@ export function ListInput(props: ListInputProps): ReactElement {
 					<div key={index} className="cf:relative cf:grid cf:grid-cols-[40px_minmax(0,1fr)_auto] cf:items-start cf:gap-2.5">
 						<span
 							aria-hidden="true"
-							className="cf:grid cf:h-11 cf:place-items-center cf:rounded-control cf:border cf:border-line-strong cf:bg-surface cf:text-sm cf:font-bold cf:text-muted"
+							className="cf:grid cf:h-[38px] cf:place-items-center cf:rounded-field cf:bg-sunken cf:font-mono cf:text-xs cf:font-bold cf:text-muted"
 						>
 							{formatNumber(index + 1)}
 						</span>
@@ -127,7 +127,7 @@ export function ListInput(props: ListInputProps): ReactElement {
 									inputs.current[index] = element;
 								}}
 								value={row}
-								dir="auto"
+								dir={row === '' ? undefined : 'auto'}
 								autoComplete="off"
 								disabled={props.disabled}
 								placeholder={props.placeholder}
@@ -135,14 +135,14 @@ export function ListInput(props: ListInputProps): ReactElement {
 								aria-expanded={showSuggestions}
 								aria-autocomplete="list"
 								aria-controls={showSuggestions ? `${control.id ?? 'list'}-suggestions` : undefined}
-								className={cn(CONTROL_CLASS, 'cf:h-11')}
+								className={cn(CONTROL_CLASS, 'cf:h-[38px]')}
 								onFocus={() => setFocusedRow(index)}
 								onBlur={() => handleBlur(index)}
 								onChange={event => update(index, event.target.value)}
 								onKeyDown={event => handleKeyDown(event, index)}
 							/>
 							{props.isExisting?.(row) === true && (
-								<p className="cf:m-0 cf:mt-1.5 cf:flex cf:items-center cf:gap-1.5 cf:text-xs cf:font-semibold cf:text-teal-ink">
+								<p className="cf:m-0 cf:mt-1.5 cf:flex cf:items-center cf:gap-1.5 cf:text-xs cf:font-semibold cf:text-ok-ink">
 									<Icon icon={CheckCircle2} size="xs" />
 									{props.existingLabel}
 								</p>
@@ -164,11 +164,11 @@ export function ListInput(props: ListInputProps): ReactElement {
 												pickSuggestion(index, suggestion);
 											}}
 											className={cn(
-												'cf:flex cf:cursor-pointer cf:items-center cf:justify-between cf:gap-3 cf:rounded-lg cf:px-3 cf:py-2 cf:text-sm',
+												'cf:flex cf:cursor-pointer cf:items-center cf:justify-between cf:gap-3 cf:rounded-lg cf:px-2.5 cf:py-2 cf:text-[13px]',
 												position === activeSuggestion ? 'cf:bg-sunken' : 'cf:hover:bg-sunken',
 											)}
 										>
-											<span dir="auto" className="cf:truncate cf:font-medium">
+											<span dir="auto" className="cf:truncate cf:font-semibold">
 												{suggestion.label}
 											</span>
 											{suggestion.meta !== undefined && <span className="cf:shrink-0 cf:text-xs cf:text-muted">{suggestion.meta}</span>}
@@ -177,15 +177,17 @@ export function ListInput(props: ListInputProps): ReactElement {
 								</ul>
 							)}
 						</div>
-						<Button
-							variant="ghost"
-							size="sm"
-							icon={Trash2}
-							disabled={props.disabled === true || rows.length === 1}
-							onClick={() => remove(index)}
-						>
-							{props.removeLabel}
-						</Button>
+						<div className="cf:flex cf:h-[38px] cf:items-center">
+							<Button
+								variant="ghost"
+								size="sm"
+								icon={Trash2}
+								disabled={props.disabled === true || rows.length === 1}
+								onClick={() => remove(index)}
+							>
+								{props.removeLabel}
+							</Button>
+						</div>
 					</div>
 				);
 			})}

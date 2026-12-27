@@ -29,8 +29,8 @@ export function NavGroup(props: NavGroupProps): ReactElement {
 				aria-expanded={props.open}
 				onClick={props.onToggle}
 				className={cn(
-					'cf:m-0 cf:flex cf:h-[42px] cf:w-full cf:cursor-pointer cf:appearance-none cf:items-center cf:gap-3 cf:rounded-control cf:border-0 cf:bg-transparent cf:px-2.5 cf:text-start cf:text-sm cf:font-bold cf:text-ink cf:transition-colors cf:hover:bg-sunken',
-					'cf:focus-visible:outline-2 cf:focus-visible:outline-offset-1 cf:focus-visible:outline-area',
+					'cf:m-0 cf:flex cf:h-9 cf:w-full cf:cursor-pointer cf:appearance-none cf:items-center cf:gap-2.5 cf:rounded-[10px] cf:border-0 cf:bg-transparent cf:px-2.5 cf:text-start cf:text-[13px] cf:font-bold cf:text-ink cf:transition-colors cf:hover:bg-sunken',
+					'cf:focus-visible:outline-2 cf:focus-visible:outline-offset-1 cf:focus-visible:outline-accent',
 				)}
 			>
 				<span className={cn('cf:grid cf:place-items-center', props.open ? 'cf:text-area' : 'cf:text-muted')}>
@@ -41,11 +41,7 @@ export function NavGroup(props: NavGroupProps): ReactElement {
 					<Icon icon={ChevronDown} size="sm" />
 				</span>
 			</button>
-			{props.open && (
-				<ul className="cf:m-0 cf:mt-0.5 cf:mb-2 cf:ms-5 cf:flex cf:list-none cf:flex-col cf:border-s cf:border-line cf:ps-3">
-					{props.children}
-				</ul>
-			)}
+			{props.open && <ul className="cf:m-0 cf:mt-0.5 cf:mb-1 cf:flex cf:list-none cf:flex-col cf:gap-0.5 cf:p-0">{props.children}</ul>}
 		</li>
 	);
 }
@@ -74,14 +70,14 @@ export function NavItem(props: NavItemProps): ReactElement {
 					shell.closeDrawer();
 				}}
 				className={cn(
-					'cf:m-0 cf:flex cf:h-9 cf:w-full cf:cursor-pointer cf:appearance-none cf:items-center cf:justify-between cf:gap-2 cf:rounded-lg cf:border-0 cf:bg-transparent cf:px-3 cf:text-start cf:text-[13.5px] cf:transition-colors',
-					'cf:focus-visible:outline-2 cf:focus-visible:outline-offset-1 cf:focus-visible:outline-area',
+					'cf:m-0 cf:flex cf:h-[34px] cf:w-full cf:cursor-pointer cf:appearance-none cf:items-center cf:justify-between cf:gap-2 cf:rounded-[10px] cf:border-0 cf:bg-transparent cf:ps-6 cf:pe-2.5 cf:text-start cf:text-[13.5px] cf:transition-colors',
+					'cf:focus-visible:outline-2 cf:focus-visible:outline-offset-1 cf:focus-visible:outline-accent',
 					props.current ? 'cf:bg-sunken cf:font-bold cf:text-ink' : 'cf:font-medium cf:text-muted cf:hover:bg-sunken cf:hover:text-ink',
 				)}
 			>
 				<span className="cf:truncate">{props.label}</span>
 				{props.badge !== undefined && props.badge > 0 && (
-					<span className="cf:grid cf:min-w-5 cf:place-items-center cf:rounded-md cf:bg-flame cf:px-1.5 cf:text-[11px] cf:font-bold cf:text-on-brand">
+					<span className="cf:grid cf:h-[18px] cf:min-w-[18px] cf:place-items-center cf:rounded-full cf:bg-flame cf:px-1.5 cf:text-[11px] cf:font-bold cf:text-on-accent">
 						{props.badge}
 					</span>
 				)}

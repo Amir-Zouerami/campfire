@@ -176,7 +176,7 @@ function SetupOrNotice(props: { readonly data: Bootstrap }): ReactElement {
 	}
 
 	return (
-		<Container width="narrow" centered>
+		<Container width="narrow">
 			{data.notice === 'not-configured' && <Notice tone="info">{t('root.bootstrap.workspaceNotConfigured.notice')}</Notice>}
 			<WorkspaceSetupPage
 				channelID={data.channelID}

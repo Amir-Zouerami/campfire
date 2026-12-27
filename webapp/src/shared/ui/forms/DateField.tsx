@@ -348,7 +348,7 @@ export function DateField(props: DateFieldProps): ReactElement {
 			}}
 		>
 			<div ref={setAnchor} className="cf:relative cf:w-full">
-				<span className="cf:pointer-events-none cf:absolute cf:inset-y-0 cf:start-3.5 cf:flex cf:items-center cf:text-muted">
+				<span className="cf:pointer-events-none cf:absolute cf:inset-y-0 cf:start-3 cf:flex cf:items-center cf:text-muted">
 					<Icon icon={CalendarDays} size="md" />
 				</span>
 				<input
@@ -366,8 +366,8 @@ export function DateField(props: DateFieldProps): ReactElement {
 					}}
 					className={cn(
 						CONTROL_CLASS,
-						'cf:h-11 cf:ps-11 cf:cursor-pointer',
-						hasSecondary && props.value !== '' && draft === null ? 'cf:pe-32' : 'cf:pe-11',
+						'cf:h-[38px] cf:ps-9 cf:cursor-pointer',
+						hasSecondary && props.value !== '' && draft === null ? 'cf:pe-32' : 'cf:pe-10',
 					)}
 					onChange={event => setDraft(event.target.value)}
 					onBlur={() => {
@@ -379,7 +379,7 @@ export function DateField(props: DateFieldProps): ReactElement {
 				{hasSecondary && props.value !== '' && draft === null && (
 					// The wrapper has no `dir`, so `end-11` follows the field's direction. Putting `dir="ltr"` on the
 					// positioned element itself would flip "end" to the right in Persian and Arabic and cover the date text.
-					<span className="cf:pointer-events-none cf:absolute cf:inset-y-0 cf:end-11 cf:flex cf:items-center cf:pe-2">
+					<span className="cf:pointer-events-none cf:absolute cf:inset-y-0 cf:end-[38px] cf:flex cf:items-center cf:pe-2">
 						<span dir="ltr" className="cf:rounded-md cf:bg-sunken cf:px-2 cf:py-0.5 cf:text-[11px] cf:font-mono cf:text-subtle">
 							{props.value}
 						</span>
@@ -388,7 +388,7 @@ export function DateField(props: DateFieldProps): ReactElement {
 				<Popover.Trigger
 					disabled={props.disabled}
 					aria-label={t('common.calendar')}
-					className="cf:absolute cf:inset-y-0 cf:end-0 cf:grid cf:w-11 cf:cursor-pointer cf:appearance-none cf:place-items-center cf:rounded-control cf:border-0 cf:bg-transparent cf:p-0 cf:text-muted cf:hover:text-ink cf:focus-visible:outline-2 cf:focus-visible:outline-area"
+					className="cf:absolute cf:inset-y-0 cf:end-0 cf:grid cf:w-[38px] cf:cursor-pointer cf:appearance-none cf:place-items-center cf:rounded-control cf:border-0 cf:bg-transparent cf:p-0 cf:text-muted cf:hover:text-ink cf:focus-visible:outline-2 cf:focus-visible:outline-accent"
 				>
 					<Icon icon={CalendarDays} size="sm" />
 				</Popover.Trigger>
@@ -402,14 +402,14 @@ export function DateField(props: DateFieldProps): ReactElement {
 							<button
 								type="button"
 								onClick={goToPrevMonth}
-								className="cf:grid cf:size-8 cf:cursor-pointer cf:place-items-center cf:rounded-lg cf:border cf:border-line cf:bg-surface cf:text-muted cf:transition-colors cf:hover:bg-sunken cf:hover:text-ink"
+								className="cf:grid cf:size-8 cf:cursor-pointer cf:place-items-center cf:rounded-[9px] cf:border cf:border-line cf:bg-transparent cf:text-muted cf:transition-colors cf:hover:bg-sunken cf:hover:text-ink"
 								aria-label={t('shared.date.previousMonth')}
 							>
 								<Icon icon={PrevIcon} size="sm" />
 							</button>
 
 							<div className="cf:flex cf:flex-col cf:items-center cf:justify-center">
-								<span className="cf:text-sm cf:font-bold cf:text-ink">{header.main}</span>
+								<span className="cf:text-sm cf:font-extrabold cf:text-ink">{header.main}</span>
 								{header.sub !== undefined && (
 									<span dir="ltr" className="cf:text-[11px] cf:font-medium cf:text-muted">
 										{header.sub}
@@ -420,7 +420,7 @@ export function DateField(props: DateFieldProps): ReactElement {
 							<button
 								type="button"
 								onClick={goToNextMonth}
-								className="cf:grid cf:size-8 cf:cursor-pointer cf:place-items-center cf:rounded-lg cf:border cf:border-line cf:bg-surface cf:text-muted cf:transition-colors cf:hover:bg-sunken cf:hover:text-ink"
+								className="cf:grid cf:size-8 cf:cursor-pointer cf:place-items-center cf:rounded-[9px] cf:border cf:border-line cf:bg-transparent cf:text-muted cf:transition-colors cf:hover:bg-sunken cf:hover:text-ink"
 								aria-label={t('shared.date.nextMonth')}
 							>
 								<Icon icon={NextIcon} size="sm" />
@@ -428,13 +428,13 @@ export function DateField(props: DateFieldProps): ReactElement {
 						</div>
 
 						{/* Weekday Labels */}
-						<div className="cf:grid cf:grid-cols-7 cf:gap-1.5 cf:text-center cf:text-xs cf:font-bold cf:text-subtle cf:py-1">
+						<div className="cf:grid cf:grid-cols-7 cf:gap-1 cf:text-center cf:text-xs cf:font-bold cf:text-subtle cf:py-1">
 							{weekdays.map((w, idx) => (
 								<span
 									key={`${w}-${idx}`}
 									className={cn(
 										'cf:aspect-square cf:flex cf:items-center cf:justify-center',
-										(isPersian || isArabic) && idx === 6 && 'cf:text-blue-ink',
+										(isPersian || isArabic) && idx === 6 && 'cf:text-accent-ink',
 									)}
 								>
 									{w}
@@ -443,11 +443,11 @@ export function DateField(props: DateFieldProps): ReactElement {
 						</div>
 
 						{/* Days Grid (Strict 1:1 Squares) */}
-						<div className="cf:grid cf:grid-cols-7 cf:gap-1.5 cf:text-center">
+						<div className="cf:grid cf:grid-cols-7 cf:gap-1 cf:text-center">
 							{trailingDays.map((td, index) => (
 								<div
 									key={`trail-${index}`}
-									className="cf:aspect-square cf:rounded-xl cf:flex cf:flex-col cf:items-center cf:justify-center cf:text-subtle/35 cf:select-none"
+									className="cf:aspect-square cf:rounded-[11px] cf:flex cf:flex-col cf:items-center cf:justify-center cf:text-subtle/35 cf:select-none"
 								>
 									<span className="cf:text-xs">{td.label}</span>
 								</div>
@@ -460,27 +460,29 @@ export function DateField(props: DateFieldProps): ReactElement {
 									disabled={d.isDisabled}
 									onClick={() => selectDate(d.iso)}
 									className={cn(
-										'cf:relative cf:m-0 cf:flex cf:aspect-square cf:cursor-pointer cf:appearance-none cf:flex-col cf:items-center cf:justify-center cf:rounded-xl cf:border cf:p-0 cf:transition-all',
+										'cf:relative cf:m-0 cf:flex cf:aspect-square cf:cursor-pointer cf:appearance-none cf:flex-col cf:items-center cf:justify-center cf:rounded-[11px] cf:border cf:p-0 cf:transition-all',
 										d.isSelected
-											? 'cf:border-transparent cf:bg-blue cf:font-bold cf:text-on-brand cf:shadow-lg cf:shadow-blue/20 cf:ring-2 cf:ring-blue/60'
-											: 'cf:border-transparent cf:bg-transparent cf:text-ink cf:hover:border-line cf:hover:bg-sunken',
+											? 'cf:border-transparent cf:bg-accent cf:font-bold cf:text-on-accent cf:shadow-[0_6px_16px_color-mix(in_srgb,var(--cf-color-accent)_28%,transparent)]'
+											: cn(
+													'cf:border-transparent cf:bg-transparent cf:text-ink cf:hover:border-line cf:hover:bg-sunken',
+													d.isToday && 'cf:shadow-[inset_0_0_0_1.5px_var(--cf-color-accent)]',
+												),
 										d.isDisabled && 'cf:opacity-30 cf:pointer-events-none',
 									)}
 								>
-									<span className={cn('cf:text-sm cf:font-bold cf:leading-none', d.isSelected ? 'cf:text-on-brand' : 'cf:text-ink')}>
+									<span className={cn('cf:text-sm cf:font-bold cf:leading-none', d.isSelected ? 'cf:text-on-accent' : 'cf:text-ink')}>
 										{d.primary}
 									</span>
 									{d.secondary !== undefined && (
 										<span
 											className={cn(
 												'cf:text-[9px] cf:font-mono cf:leading-none cf:mt-0.5',
-												d.isSelected ? 'cf:text-on-brand/80' : 'cf:text-subtle',
+												d.isSelected ? 'cf:text-on-accent/80' : 'cf:text-subtle',
 											)}
 										>
 											{d.secondary}
 										</span>
 									)}
-									{d.isToday && !d.isSelected && <span className="cf:size-1 cf:rounded-full cf:bg-blue cf:absolute cf:bottom-1" />}
 								</button>
 							))}
 						</div>
@@ -490,7 +492,7 @@ export function DateField(props: DateFieldProps): ReactElement {
 							<button
 								type="button"
 								onClick={() => selectDate(todayIso)}
-								className="cf:m-0 cf:cursor-pointer cf:appearance-none cf:border-0 cf:bg-transparent cf:p-0 cf:text-blue-ink cf:hover:underline"
+								className="cf:m-0 cf:cursor-pointer cf:appearance-none cf:border-0 cf:bg-transparent cf:p-0 cf:text-accent-ink cf:hover:underline"
 							>
 								{t('common.today')}
 							</button>

@@ -63,15 +63,31 @@
 	--cf-color-canvas: #131417;
 	--cf-color-surface: #1a1b1f;
 	--cf-color-sunken: #222328;
+	--cf-color-field: #16171b;
 	--cf-color-ink: #f3f4f6;
 	--cf-color-muted: #9ca3af;
 	--cf-color-subtle: #6b7280;
 	--cf-color-line: #2a2b30;
 	--cf-color-line-strong: #3b3c43;
-	--cf-color-brand: #f3f4f6;
-	--cf-color-brand-hover: #ffffff;
-	--cf-color-on-brand: #131417;
-	--cf-color-overlay: rgb(0 0 0 / 0.75);
+	--cf-color-overlay: rgb(19 20 23 / 0.8);
+
+	--cf-color-accent: #60a5fa;
+	--cf-color-accent-soft: #1f2430;
+	--cf-color-accent-ink: #93c5fd;
+	--cf-color-on-accent: #131417;
+
+	--cf-color-ok: #34d399;
+	--cf-color-ok-soft: #123a2e;
+	--cf-color-ok-ink: #6ee7b7;
+	--cf-color-warn: #fbbf24;
+	--cf-color-warn-soft: #3c2e12;
+	--cf-color-warn-ink: #fde68a;
+	--cf-color-danger: #fb7185;
+	--cf-color-danger-soft: #3f1d26;
+	--cf-color-danger-ink: #fda4af;
+	--cf-color-info: #60a5fa;
+	--cf-color-info-soft: #1f2430;
+	--cf-color-info-ink: #93c5fd;
 
 	--cf-color-blue: #60a5fa;
 	--cf-color-blue-soft: #1f2430;
@@ -89,9 +105,9 @@
 	--cf-color-flame-soft: #3c2415;
 	--cf-color-flame-ink: #fdba74;
 
-	--cf-color-shadow: rgb(0 0 0 / 0.6);
-	--cf-color-shadow-ring: rgb(255 255 255 / 0.08);
-	--cf-color-shadow-deep: rgb(0 0 0 / 0.8);
+	--cf-color-shadow: rgb(0 0 0 / 0.55);
+	--cf-color-shadow-ring: rgb(255 255 255 / 0.06);
+	--cf-color-shadow-deep: rgb(0 0 0 / 0.78);
 }
 
 @layer base {
@@ -151,6 +167,6 @@
 	}
 
 	.cf-root ::selection {
-		background: var(--cf-color-blue-soft);
+		background: color-mix(in srgb, var(--cf-color-accent) 38%, transparent);
 	}
 }

@@ -11,7 +11,7 @@ import {
 	updateLeaveRequest,
 	validateLeaveRequest,
 } from '@/shared/api';
-import { leaveKeys, leaveRangeText, leaveStatusKey } from '@/shared/data/leave';
+import { leaveKeys, leaveStatusKey } from '@/shared/data/leave';
 import { isolateBidi, useI18n } from '@/shared/i18n';
 import { useWorkspaceSession } from '@/shared/session';
 import { toast } from '@/shared/ui';
@@ -39,7 +39,7 @@ export function useMyActiveLeaves() {
  * the member, so the frontend only has to call the right endpoint.
  */
 export function useLeaveActions(activeLeaves: readonly PendingLeaveRequest[]) {
-	const { t } = useI18n();
+	const { t, formatDateRange } = useI18n();
 	const { workspace } = useWorkspaceSession();
 	const queryClient = useQueryClient();
 	const refresh = (): Promise<void> => queryClient.invalidateQueries({ queryKey: leaveKeys.all(workspace.id) });
@@ -63,7 +63,7 @@ export function useLeaveActions(activeLeaves: readonly PendingLeaveRequest[]) {
 			throw new Error(
 				t('myDay.leave.validation.overlapWithOwnRequest', {
 					status: isolateBidi(t(leaveStatusKey(overlapping.leaveRequest.status))),
-					range: isolateBidi(leaveRangeText(overlapping.leaveRequest)),
+					range: isolateBidi(formatDateRange(overlapping.leaveRequest.startDate, overlapping.leaveRequest.endDate)),
 				}),
 			);
 		}

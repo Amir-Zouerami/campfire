@@ -11,7 +11,7 @@ export function CodeBlock(props: CodeBlockProps): ReactElement {
 	return (
 		<pre
 			dir="ltr"
-			className="cf:m-0 cf:overflow-x-auto cf:rounded-control cf:bg-sunken cf:p-3 cf:text-start cf:text-[12.5px] cf:leading-relaxed cf:text-ink"
+			className="cf:m-0 cf:overflow-x-auto cf:rounded-[10px] cf:bg-sunken cf:px-4 cf:py-3.5 cf:text-start cf:text-[12.5px] cf:leading-[1.7] cf:text-ink"
 		>
 			{props.children}
 		</pre>

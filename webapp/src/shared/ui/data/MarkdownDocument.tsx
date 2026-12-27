@@ -28,9 +28,9 @@ export function MarkdownDocument(props: MarkdownDocumentProps): ReactElement {
 					),
 					hr: () => <hr className="cf:my-5 cf:h-px cf:border-0 cf:bg-line" />,
 					strong: ({ children }) => <strong className="cf:font-bold">{children}</strong>,
-					code: ({ children }) => <code className="cf:rounded cf:bg-sunken cf:px-1 cf:py-0.5 cf:text-[0.85em]">{children}</code>,
+					code: ({ children }) => <code className="cf:rounded-[5px] cf:bg-sunken cf:px-1.5 cf:py-px cf:text-[0.85em]">{children}</code>,
 					a: ({ href, children }) => (
-						<a href={href} target="_blank" rel="noopener noreferrer" className="cf:font-semibold cf:text-blue-ink cf:underline">
+						<a href={href} target="_blank" rel="noopener noreferrer" className="cf:font-semibold cf:text-accent-ink cf:underline">
 							{children}
 						</a>
 					),
@@ -40,7 +40,9 @@ export function MarkdownDocument(props: MarkdownDocumentProps): ReactElement {
 						</div>
 					),
 					th: ({ children }) => (
-						<th className="cf:border-b cf:border-line-strong cf:px-3 cf:py-2 cf:text-start cf:font-bold">{children}</th>
+						<th className="cf:border-b cf:border-line-strong cf:px-3 cf:py-2 cf:text-start cf:text-[10.5px] cf:font-bold cf:tracking-[0.07em] cf:text-muted cf:uppercase">
+							{children}
+						</th>
 					),
 					td: ({ children }) => <td className="cf:border-b cf:border-line cf:px-3 cf:py-2">{children}</td>,
 				}}

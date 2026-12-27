@@ -41,7 +41,7 @@ export function ChoiceGroup(props: ChoiceGroupProps): ReactElement {
 			onValueChange={value => props.onChange(String(value))}
 			className={cn(
 				'cf:flex cf:w-max cf:max-w-full cf:flex-wrap',
-				segmented ? 'cf:overflow-hidden cf:rounded-control cf:border cf:border-line-strong cf:bg-surface' : 'cf:gap-2.5',
+				segmented ? 'cf:gap-0.5 cf:rounded-[9px] cf:bg-sunken cf:p-[3px]' : 'cf:gap-1.5',
 			)}
 		>
 			{props.options.map(option => (
@@ -50,11 +50,11 @@ export function ChoiceGroup(props: ChoiceGroupProps): ReactElement {
 					value={option.value}
 					disabled={option.disabled}
 					className={cn(
-						'cf:inline-flex cf:h-[42px] cf:cursor-pointer cf:items-center cf:px-5 cf:text-sm cf:font-semibold cf:transition-colors',
-						'cf:focus-visible:outline-2 cf:focus-visible:outline-offset-2 cf:focus-visible:outline-area cf:data-disabled:cursor-not-allowed cf:data-disabled:opacity-50',
+						'cf:inline-flex cf:cursor-pointer cf:items-center cf:font-semibold cf:transition-all',
+						'cf:focus-visible:outline-2 cf:focus-visible:outline-offset-2 cf:focus-visible:outline-accent cf:data-disabled:cursor-not-allowed cf:data-disabled:opacity-50',
 						segmented
-							? 'cf:border-s cf:border-line-strong cf:text-ink cf:first:border-s-0 cf:data-checked:bg-brand cf:data-checked:text-on-brand'
-							: 'cf:rounded-control cf:border cf:border-line-strong cf:bg-surface cf:text-ink cf:hover:bg-sunken cf:data-checked:border-brand cf:data-checked:bg-sunken cf:data-checked:shadow-[inset_0_0_0_1px_var(--cf-color-brand)]',
+							? 'cf:rounded-[7px] cf:px-3.5 cf:py-1.5 cf:text-[12.5px] cf:text-muted cf:hover:text-ink cf:data-checked:bg-surface cf:data-checked:text-ink cf:data-checked:shadow-[0_1px_3px_rgb(0_0_0/0.25)]'
+							: 'cf:h-8 cf:min-w-11 cf:justify-center cf:rounded-[9px] cf:border cf:border-line-strong cf:px-3.5 cf:text-[12.5px] cf:text-muted cf:hover:border-muted cf:hover:text-ink cf:data-checked:border-transparent cf:data-checked:bg-accent-soft cf:data-checked:text-accent-ink',
 					)}
 				>
 					{option.label}

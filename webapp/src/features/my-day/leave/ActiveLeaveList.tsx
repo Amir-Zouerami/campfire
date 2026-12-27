@@ -1,11 +1,11 @@
 import type { ReactElement } from 'react';
 import { useState } from 'react';
 
-import { leaveDurationText, leaveRangeText, leaveStatusKey, leaveStatusKind, leaveTypeName } from '@/shared/data/leave';
+import { leaveDurationText, leaveStatusKey, leaveStatusKind, leaveTypeName } from '@/shared/data/leave';
 import { useI18n } from '@/shared/i18n';
 import { useWorkspaceSession } from '@/shared/session';
 import { UserName } from '@/shared/users';
-import { Button, EmptyState, ListRow, ListRows, Notice, Stack, StatusText, Text } from '@/shared/ui';
+import { Button, EmptyState, Hint, ListRow, ListRows, Stack, StatusText, Text } from '@/shared/ui';
 import type { LeaveType, PendingLeaveRequest } from '@/shared/types/domain';
 
 import { EditLeaveDialog } from './EditLeaveDialog';
@@ -23,7 +23,7 @@ type ActiveLeaveListProps = {
  * once it has started it can only be removed through a deletion request.
  */
 export function ActiveLeaveList(props: ActiveLeaveListProps): ReactElement {
-	const { t } = useI18n();
+	const { t, formatDateRange } = useI18n();
 	const { workspace } = useWorkspaceSession();
 	const actions = useLeaveActions(props.leaves);
 	const [editing, setEditing] = useState<{ readonly leave: PendingLeaveRequest; readonly mode: 'direct' | 'request' } | null>(null);
@@ -34,7 +34,7 @@ export function ActiveLeaveList(props: ActiveLeaveListProps): ReactElement {
 
 	return (
 		<>
-			<ListRows label={t('myDay.leave.active.title')}>
+			<ListRows scroll="tall" label={t('myDay.leave.active.title')}>
 				{props.leaves.map(item => {
 					const leave = item.leaveRequest;
 					const pending = leave.status === 'pending';
@@ -44,7 +44,7 @@ export function ActiveLeaveList(props: ActiveLeaveListProps): ReactElement {
 					return (
 						<ListRow
 							key={leave.id}
-							title={leaveRangeText(leave)}
+							title={formatDateRange(leave.startDate, leave.endDate)}
 							subtitle={`${leaveTypeName(t, { name: item.leaveTypeName })} · ${leaveDurationText(t, leave)}`}
 							detail={
 								<Stack gap={2}>
@@ -56,14 +56,13 @@ export function ActiveLeaveList(props: ActiveLeaveListProps): ReactElement {
 											</>
 										)}
 										{t('myDay.leave.meta.canContact')}: {leave.canContactIfNeeded ? t('common.yes') : t('common.no')}
-										{leave.reason.trim() !== '' && (
-											<>
-												{' · '}
-												{t('myDay.leave.meta.reason')}: <span dir="auto">{leave.reason}</span>
-											</>
-										)}
 									</Text>
-									{started && <Notice>{t('myDay.leave.cancel.locked')}</Notice>}
+									{leave.reason.trim() !== '' && (
+										<Text size="sm" tone="muted" userContent preserveLines>
+											{t('myDay.leave.meta.reason')}: {leave.reason}
+										</Text>
+									)}
+									{started && <Hint>{t('myDay.leave.cancel.locked')}</Hint>}
 								</Stack>
 							}
 							trailing={

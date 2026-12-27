@@ -25,7 +25,7 @@ export function Anchor(props: AnchorProps): ReactElement {
 			href={href}
 			target="_blank"
 			rel="noopener noreferrer"
-			className="cf:inline-flex cf:items-center cf:gap-1.5 cf:rounded-sm cf:text-[13px] cf:font-semibold cf:text-blue-ink cf:hover:underline cf:focus-visible:outline-2 cf:focus-visible:outline-offset-2 cf:focus-visible:outline-area"
+			className="cf:inline-flex cf:items-center cf:gap-1.5 cf:rounded-sm cf:text-[13px] cf:font-semibold cf:text-blue-ink cf:hover:underline cf:focus-visible:outline-2 cf:focus-visible:outline-offset-2 cf:focus-visible:outline-accent"
 		>
 			{props.children}
 			<Icon icon={ExternalLink} size="xs" />

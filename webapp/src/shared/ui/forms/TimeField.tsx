@@ -102,7 +102,7 @@ export function TimeField(props: TimeFieldProps): ReactElement {
 	return (
 		<Popover.Root open={open} onOpenChange={setOpen}>
 			<div ref={setAnchor} className="cf:relative cf:w-full">
-				<span className="cf:pointer-events-none cf:absolute cf:inset-y-0 cf:start-3.5 cf:flex cf:items-center cf:text-muted">
+				<span className="cf:pointer-events-none cf:absolute cf:inset-y-0 cf:start-3 cf:flex cf:items-center cf:text-muted">
 					<Icon icon={Clock} size="md" />
 				</span>
 				<input
@@ -114,7 +114,7 @@ export function TimeField(props: TimeFieldProps): ReactElement {
 					aria-label={props.label}
 					placeholder={props.placeholder ?? t('common.time.placeholder')}
 					value={draft ?? props.value}
-					className={cn(CONTROL_CLASS, 'cf:h-11 cf:cursor-pointer cf:ps-11 cf:pe-24 cf:font-mono')}
+					className={cn(CONTROL_CLASS, 'cf:h-[38px] cf:cursor-pointer cf:ps-9 cf:pe-24 cf:font-mono')}
 					onClick={() => {
 						if (!props.disabled) {
 							setOpen(true);
@@ -130,7 +130,7 @@ export function TimeField(props: TimeFieldProps): ReactElement {
 				<Popover.Trigger
 					disabled={props.disabled}
 					aria-label={t('common.change')}
-					className="cf:absolute cf:inset-y-1.5 cf:end-1.5 cf:flex cf:cursor-pointer cf:appearance-none cf:items-center cf:gap-1.5 cf:rounded-lg cf:border cf:border-line cf:bg-surface cf:px-2.5 cf:text-xs cf:font-semibold cf:text-muted cf:transition-colors cf:hover:bg-sunken cf:hover:text-ink cf:focus-visible:outline-2 cf:focus-visible:outline-area"
+					className="cf:absolute cf:inset-y-1.5 cf:end-1.5 cf:flex cf:cursor-pointer cf:appearance-none cf:items-center cf:gap-1.5 cf:rounded-lg cf:border cf:border-line cf:bg-surface cf:px-2.5 cf:text-xs cf:font-semibold cf:text-muted cf:transition-colors cf:hover:bg-sunken cf:hover:text-ink cf:focus-visible:outline-2 cf:focus-visible:outline-accent"
 				>
 					<span>{t('common.change')}</span>
 				</Popover.Trigger>
@@ -142,14 +142,14 @@ export function TimeField(props: TimeFieldProps): ReactElement {
 						{/* Selected Time Display & "Now" button */}
 						<div className="cf:flex cf:items-center cf:justify-between cf:border-b cf:border-line cf:pb-3">
 							<div className="cf:flex cf:items-baseline cf:gap-2">
-								<span className="cf:text-xl cf:font-extrabold cf:font-mono cf:tracking-wider cf:text-blue-ink">
+								<span className="cf:text-xl cf:font-extrabold cf:font-mono cf:tracking-wider cf:text-accent-ink">
 									{props.value.trim() !== '' ? props.value : '09:00'}
 								</span>
 							</div>
 							<button
 								type="button"
 								onClick={setNow}
-								className="cf:flex cf:cursor-pointer cf:items-center cf:gap-1.5 cf:rounded-lg cf:border cf:border-blue/20 cf:bg-blue-soft cf:px-3 cf:py-1 cf:text-xs cf:font-semibold cf:text-blue-ink cf:transition-all cf:hover:brightness-110"
+								className="cf:flex cf:cursor-pointer cf:items-center cf:gap-1.5 cf:rounded-lg cf:border cf:border-transparent cf:bg-accent-soft cf:px-3 cf:py-1 cf:text-xs cf:font-semibold cf:text-accent-ink cf:transition-all cf:hover:brightness-110"
 							>
 								<Icon icon={Clock} size="sm" />
 								<span>{t('common.now')}</span>
@@ -172,7 +172,7 @@ export function TimeField(props: TimeFieldProps): ReactElement {
 											className={cn(
 												'cf:cursor-pointer cf:rounded-lg cf:px-2 cf:py-1.5 cf:text-center cf:text-xs cf:font-semibold cf:transition-colors',
 												isSelected
-													? 'cf:border cf:border-blue/40 cf:bg-blue-soft cf:text-blue-ink'
+													? 'cf:border cf:border-transparent cf:bg-accent-soft cf:text-accent-ink'
 													: 'cf:border cf:border-transparent cf:bg-sunken cf:text-muted cf:hover:bg-line-strong cf:hover:text-ink',
 											)}
 										>
@@ -200,7 +200,7 @@ export function TimeField(props: TimeFieldProps): ReactElement {
 												className={cn(
 													'cf:m-0 cf:w-full cf:cursor-pointer cf:appearance-none cf:rounded-lg cf:border-0 cf:px-0 cf:py-1.5 cf:text-center cf:text-xs cf:transition-colors',
 													isSelected
-														? 'cf:bg-blue cf:font-bold cf:text-on-brand'
+														? 'cf:bg-accent cf:font-extrabold cf:text-on-accent'
 														: 'cf:bg-transparent cf:text-muted cf:hover:bg-sunken cf:hover:text-ink',
 												)}
 											>
@@ -226,7 +226,7 @@ export function TimeField(props: TimeFieldProps): ReactElement {
 												className={cn(
 													'cf:m-0 cf:w-full cf:cursor-pointer cf:appearance-none cf:rounded-lg cf:border-0 cf:px-0 cf:py-1.5 cf:text-center cf:text-xs cf:transition-colors',
 													isSelected
-														? 'cf:bg-blue cf:font-bold cf:text-on-brand'
+														? 'cf:bg-accent cf:font-extrabold cf:text-on-accent'
 														: 'cf:bg-transparent cf:text-muted cf:hover:bg-sunken cf:hover:text-ink',
 												)}
 											>
@@ -243,7 +243,7 @@ export function TimeField(props: TimeFieldProps): ReactElement {
 							<button
 								type="button"
 								onClick={() => setOpen(false)}
-								className="cf:m-0 cf:cursor-pointer cf:appearance-none cf:rounded-xl cf:border-0 cf:bg-blue cf:px-5 cf:py-1.5 cf:text-xs cf:font-bold cf:text-on-brand cf:shadow-md cf:shadow-blue/20 cf:transition-all cf:hover:brightness-110"
+								className="cf:m-0 cf:cursor-pointer cf:appearance-none cf:rounded-lg cf:border-0 cf:bg-sunken cf:px-3.5 cf:py-1.5 cf:text-xs cf:font-bold cf:text-ink cf:hover:bg-line-strong cf:transition-all cf:hover:brightness-110"
 							>
 								{t('common.done')}
 							</button>

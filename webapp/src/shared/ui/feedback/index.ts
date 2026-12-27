@@ -1,3 +1,4 @@
+export { Hint } from './Hint';
 export { Notice } from './Notice';
 export { QueryView } from './QueryView';
 export { EmptyState, LoadingState } from './states';

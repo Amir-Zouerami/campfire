@@ -125,10 +125,3 @@ export function leaveDurationText(t: TFunction, leave: LeaveRequest): string {
 			return t('myDay.leave.duration.fullDay');
 	}
 }
-
-/**
- * leaveRangeText renders a leave's date range ("2026-11-17" or "2026-11-17 → 2026-11-18").
- */
-export function leaveRangeText(leave: Pick<LeaveRequest, 'startDate' | 'endDate'>): string {
-	return leave.startDate === leave.endDate ? leave.startDate : `${leave.startDate} → ${leave.endDate}`;
-}

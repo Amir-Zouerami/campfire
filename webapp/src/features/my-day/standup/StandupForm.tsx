@@ -7,7 +7,7 @@ import { standupKeys } from '@/shared/data/standups';
 import { submitForm, useAppForm } from '@/shared/forms';
 import { isolateBidi, useI18n } from '@/shared/i18n';
 import { useWorkspaceID } from '@/shared/session';
-import { Stack, toast } from '@/shared/ui';
+import { Inline, Stack, toast } from '@/shared/ui';
 import type { StandupQuestion, StandupSchedule, StandupTemplate } from '@/shared/types/domain';
 
 import { taskKeys } from '../tasks/tasks';
@@ -94,9 +94,11 @@ export function StandupForm(props: StandupFormProps): ReactElement {
 						{() => <StandupQuestionControl question={question} tasks={props.tasks} disabled={false} />}
 					</form.AppField>
 				))}
-				<form.AppForm>
-					<form.SubmitButton icon={Send} label={t('myDay.standup.submit.idle')} />
-				</form.AppForm>
+				<Inline justify="end">
+					<form.AppForm>
+						<form.SubmitButton icon={Send} label={t('myDay.standup.submit.idle')} />
+					</form.AppForm>
+				</Inline>
 			</Stack>
 		</form>
 	);

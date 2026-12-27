@@ -165,7 +165,7 @@ function PeopleGroup(props: PeopleGroupProps): ReactElement {
 			{props.userIDs.length === 0 ? (
 				<Text tone="muted">{props.emptyTitle}</Text>
 			) : (
-				<ListRows label={props.title}>
+				<ListRows scroll="fixed" label={props.title}>
 					{props.userIDs.map(userID => (
 						<ListRow key={userID} title={<UserLabel userID={userID} />} trailing={<Tag>{props.status}</Tag>} />
 					))}
@@ -199,7 +199,7 @@ function Submissions(props: SubmissionsProps): ReactElement {
 	}
 
 	return (
-		<ListRows label={t('teamReview.standups.submissions.title')}>
+		<ListRows scroll="tall" label={t('teamReview.standups.submissions.title')}>
 			{props.summary.submissions.map(row => (
 				<ListRow
 					key={row.submission.id}

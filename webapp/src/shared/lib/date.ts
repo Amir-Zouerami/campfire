@@ -185,6 +185,58 @@ export function formatTimestamp(value: string, locale: string, timezone?: string
 }
 
 /**
+ * AlternateCalendar names the non-Gregorian calendar shown beside Gregorian dates.
+ */
+export type AlternateCalendar = 'persian' | 'islamic';
+
+const ALTERNATE_LOCALES: Readonly<Record<AlternateCalendar, string>> = {
+	persian: 'fa-IR-u-ca-persian',
+	islamic: 'ar-SA-u-ca-islamic-umalqura',
+};
+
+/**
+ * alternateDateLabel renders the date part of an instant in an alternate calendar, e.g. "6 دی 1405".
+ */
+function alternateDateLabel(date: Date, calendar: AlternateCalendar, timeZone: string | undefined): string {
+	try {
+		return new Intl.DateTimeFormat(ALTERNATE_LOCALES[calendar], { dateStyle: 'medium', timeZone }).format(date);
+	} catch {
+		return '';
+	}
+}
+
+/**
+ * formatDateWithCalendar renders a stored date as Gregorian followed by its alternate-calendar equivalent.
+ */
+export function formatDateWithCalendar(value: IsoDate, locale: string, calendar: AlternateCalendar | null): string {
+	const gregorian = formatDate(value, locale);
+	const date = parseIsoDate(value);
+	if (calendar === null || date === null) {
+		return gregorian;
+	}
+
+	const alternate = alternateDateLabel(date, calendar, 'UTC');
+
+	return alternate === '' ? gregorian : `${gregorian} · ${alternate}`;
+}
+
+/**
+ * formatTimestampWithCalendar renders a timestamp as Gregorian date and time followed by the alternate-calendar date.
+ */
+export function formatTimestampWithCalendar(value: string, locale: string, calendar: AlternateCalendar | null, timezone?: string): string {
+	const gregorian = formatTimestamp(value, locale, timezone);
+	const timestamp = Date.parse(value);
+	if (calendar === null || Number.isNaN(timestamp)) {
+		return gregorian;
+	}
+
+	const zone = timezone === undefined || timezone.trim() === '' ? undefined : timezone;
+	const alternate = alternateDateLabel(new Date(timestamp), calendar, zone);
+
+	return alternate === '' ? gregorian : `${gregorian} · ${alternate}`;
+}
+
+/**
  * persianDateLabel renders the Jalali equivalent of a stored Gregorian date, e.g. "25 آبان 1405".
  */
 export function persianDateLabel(value: IsoDate): string {

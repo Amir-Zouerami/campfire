@@ -74,7 +74,7 @@ export function WorkspaceSetupPage(props: WorkspaceSetupPageProps): ReactElement
 	});
 
 	return (
-		<Container width="narrow" centered>
+		<Container width="narrow">
 			<PageHeader eyebrow={t('setup.page.eyebrow')} title={t('setup.page.title')} description={t('setup.page.description')} />
 
 			<form
@@ -162,9 +162,11 @@ export function WorkspaceSetupPage(props: WorkspaceSetupPageProps): ReactElement
 					</Section>
 
 					<Section divided title={t('setup.submit.title')} description={t('setup.submit.description')}>
-						<form.AppForm>
-							<form.SubmitButton icon={Flame} label={t('setup.createButton')} />
-						</form.AppForm>
+						<div>
+							<form.AppForm>
+								<form.SubmitButton icon={Flame} label={t('setup.createButton')} />
+							</form.AppForm>
+						</div>
 					</Section>
 				</Stack>
 			</form>

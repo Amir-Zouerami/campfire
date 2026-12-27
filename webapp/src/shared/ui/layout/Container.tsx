@@ -11,23 +11,13 @@ const WIDTH_CLASS = {
 type ContainerProps = {
 	readonly children: ReactNode;
 	readonly width?: keyof typeof WIDTH_CLASS;
-	/** Centres the container in its parent. */
-	readonly centered?: boolean;
 };
 
 /**
- * Container constrains content to a readable width.
+ * Container constrains content to a readable width and centres it in its parent.
  */
 export function Container(props: ContainerProps): ReactElement {
 	return (
-		<div
-			className={cn(
-				'cf:flex cf:w-full cf:flex-col cf:gap-5',
-				WIDTH_CLASS[props.width ?? 'regular'],
-				props.centered === true && 'cf:mx-auto',
-			)}
-		>
-			{props.children}
-		</div>
+		<div className={cn('cf:mx-auto cf:flex cf:w-full cf:flex-col cf:gap-5', WIDTH_CLASS[props.width ?? 'regular'])}>{props.children}</div>
 	);
 }

@@ -2,7 +2,7 @@ import { Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 
-import { leaveDurationText, leaveRangeText, leaveTypeName } from '@/shared/data/leave';
+import { leaveDurationText, leaveTypeName } from '@/shared/data/leave';
 import { useI18n } from '@/shared/i18n';
 import { weekRangeOf } from '@/shared/lib/date';
 import type { DateRange } from '@/shared/lib/date';
@@ -38,7 +38,7 @@ import { useApprovedLeave, useLeaveCorrections } from './useTeamAvailability';
  * AvailabilityPage shows who is out today and this week, and lists approved leave in a planning window.
  */
 export function AvailabilityPage(): ReactElement {
-	const { t, locale, formatTimestamp } = useI18n();
+	const { t, locale, formatTimestamp, formatDateRange } = useI18n();
 	const { workspace } = useWorkspaceSession();
 	const today = useToday();
 	const week = weekRangeOf(today, useWeekStart());
@@ -62,6 +62,15 @@ export function AvailabilityPage(): ReactElement {
 				title={t('teamReview.sections.availability.label')}
 				description={t('teamReview.sections.availability.description')}
 			/>
+
+			<Grid columns={2}>
+				<Field label={t('teamReview.availability.field.startDate')}>
+					<DateField value={range.startDate} onChange={startDate => setRange(current => ({ ...current, startDate }))} />
+				</Field>
+				<Field label={t('teamReview.availability.field.endDate')}>
+					<DateField value={range.endDate} onChange={endDate => setRange(current => ({ ...current, endDate }))} />
+				</Field>
+			</Grid>
 
 			<Inline gap={10} wrap>
 				<Stat
@@ -112,15 +121,6 @@ export function AvailabilityPage(): ReactElement {
 				title={t('teamReview.availability.table.title')}
 				description={t('teamReview.availability.controls.description')}
 			>
-				<Grid columns={2}>
-					<Field label={t('teamReview.availability.field.startDate')}>
-						<DateField value={range.startDate} onChange={startDate => setRange(current => ({ ...current, startDate }))} />
-					</Field>
-					<Field label={t('teamReview.availability.field.endDate')}>
-						<DateField value={range.endDate} onChange={endDate => setRange(current => ({ ...current, endDate }))} />
-					</Field>
-				</Grid>
-
 				{!valid ? (
 					<Notice tone="warning">{t('teamReview.availability.validation.validRange')}</Notice>
 				) : rangeLeaves.isPending ? (
@@ -131,12 +131,12 @@ export function AvailabilityPage(): ReactElement {
 						description={t('teamReview.availability.empty.range.description')}
 					/>
 				) : (
-					<ListRows label={t('teamReview.availability.table.title')}>
+					<ListRows scroll="tall" label={t('teamReview.availability.table.title')}>
 						{inRange.map(item => (
 							<ListRow
 								key={item.leaveRequest.id}
 								title={<UserLabel userID={item.leaveRequest.userId} />}
-								subtitle={`${leaveTypeName(t, { name: item.leaveTypeName })} · ${leaveRangeText(item.leaveRequest)} · ${leaveDurationText(t, item.leaveRequest)}`}
+								subtitle={`${leaveTypeName(t, { name: item.leaveTypeName })} · ${formatDateRange(item.leaveRequest.startDate, item.leaveRequest.endDate)} · ${leaveDurationText(t, item.leaveRequest)}`}
 								detail={
 									<>
 										{item.leaveRequest.backupUserId !== '' && (

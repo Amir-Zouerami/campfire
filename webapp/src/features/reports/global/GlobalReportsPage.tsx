@@ -9,7 +9,7 @@ import {
 	getGlobalLeaveReportSummary,
 	getGlobalTimeReportSummary,
 } from '@/shared/api';
-import { leaveDurationText, leaveRangeText, leaveStatusKey, leaveStatusKind, leaveTypeName } from '@/shared/data/leave';
+import { leaveDurationText, leaveStatusKey, leaveStatusKind, leaveTypeName } from '@/shared/data/leave';
 import { useI18n } from '@/shared/i18n';
 import type { TranslationKey } from '@/shared/i18n';
 import { addDays, isIsoDate } from '@/shared/lib/date';
@@ -137,7 +137,7 @@ type RangeProps = { readonly start: string; readonly end: string };
  * GlobalTime shows time per workspace and a grouped breakdown.
  */
 function GlobalTime(props: RangeProps & { readonly groupBy: TimeReportGroupBy }): ReactElement {
-	const { t, formatDuration } = useI18n();
+	const { t, formatDuration, formatDate } = useI18n();
 	const report = useQuery({
 		queryKey: ['global-reports', 'time', props.start, props.end, props.groupBy],
 		queryFn: async () => (await getGlobalTimeReportSummary(props.start, props.end, props.groupBy)).summary,
@@ -180,7 +180,7 @@ function GlobalTime(props: RangeProps & { readonly groupBy: TimeReportGroupBy })
 						{summary.rows.length === 0 ? (
 							<Text tone="muted">{t('reports.global.time.rows.empty.description')}</Text>
 						) : (
-							<ListRows label={t('reports.global.time.rows.title')}>
+							<ListRows scroll="tall" label={t('reports.global.time.rows.title')}>
 								{summary.rows.map(row => (
 									<ListRow
 										key={row.key}
@@ -191,7 +191,7 @@ function GlobalTime(props: RangeProps & { readonly groupBy: TimeReportGroupBy })
 												<span dir="auto">{row.label.trim() === '' ? t('reports.global.row.unlabeled') : row.label}</span>
 											)
 										}
-										subtitle={`${t('reports.global.time.row.periodRange', { start: row.periodStart, end: row.periodEnd })} · ${row.entryCount === 1 ? `1 ${t('reports.global.entry.singular')}` : t('reports.global.entry.plural', { count: row.entryCount })}`}
+										subtitle={`${t('reports.global.time.row.periodRange', { start: formatDate(row.periodStart), end: formatDate(row.periodEnd) })} · ${row.entryCount === 1 ? `1 ${t('reports.global.entry.singular')}` : t('reports.global.entry.plural', { count: row.entryCount })}`}
 										trailing={
 											<Text weight="bold" numeric>
 												{formatDuration(row.minutes)}
@@ -212,7 +212,7 @@ function GlobalTime(props: RangeProps & { readonly groupBy: TimeReportGroupBy })
  * GlobalLeave shows leave counts per workspace and type, and every request in range.
  */
 function GlobalLeave(props: RangeProps): ReactElement {
-	const { t } = useI18n();
+	const { t, formatDateRange } = useI18n();
 	const report = useQuery({
 		queryKey: ['global-reports', 'leave', props.start, props.end],
 		queryFn: async () => (await getGlobalLeaveReportSummary(props.start, props.end)).summary,
@@ -241,7 +241,7 @@ function GlobalLeave(props: RangeProps): ReactElement {
 							{summary.workspaces.length === 0 ? (
 								<Text tone="muted">{t('reports.global.leave.breakdown.workspaces.empty')}</Text>
 							) : (
-								<ListRows label={t('reports.global.leave.breakdown.workspaces.title')}>
+								<ListRows scroll="tall" label={t('reports.global.leave.breakdown.workspaces.title')}>
 									{summary.workspaces.map(workspace => (
 										<ListRow
 											key={workspace.workspaceId}
@@ -260,7 +260,7 @@ function GlobalLeave(props: RangeProps): ReactElement {
 							{summary.types.length === 0 ? (
 								<Text tone="muted">{t('reports.global.leave.breakdown.types.empty')}</Text>
 							) : (
-								<ListRows label={t('reports.global.leave.breakdown.types.title')}>
+								<ListRows scroll="tall" label={t('reports.global.leave.breakdown.types.title')}>
 									{summary.types.map(type => (
 										<ListRow
 											key={type.leaveTypeName}
@@ -276,7 +276,7 @@ function GlobalLeave(props: RangeProps): ReactElement {
 						{summary.rows.length === 0 ? (
 							<Text tone="muted">{t('reports.global.leave.rows.empty.description')}</Text>
 						) : (
-							<ListRows label={t('reports.global.leave.rows.title')}>
+							<ListRows scroll="tall" label={t('reports.global.leave.rows.title')}>
 								{summary.rows.map(row => {
 									const leave = row.leaveRequest.leaveRequest;
 									const typeLabel = leaveTypeName(t, { name: row.leaveRequest.leaveTypeName });
@@ -286,7 +286,12 @@ function GlobalLeave(props: RangeProps): ReactElement {
 											key={leave.id}
 											title={<UserName userID={leave.userId} />}
 											subtitle={t('reports.global.leave.row.subtitle', { workspace: row.workspaceName, type: typeLabel })}
-											detail={<Text size="sm" tone="muted">{`${leaveRangeText(leave)} · ${leaveDurationText(t, leave)}`}</Text>}
+											detail={
+												<Text
+													size="sm"
+													tone="muted"
+												>{`${formatDateRange(leave.startDate, leave.endDate)} · ${leaveDurationText(t, leave)}`}</Text>
+											}
 											trailing={
 												<>
 													<Tag>{typeLabel}</Tag>

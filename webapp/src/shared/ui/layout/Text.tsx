@@ -3,7 +3,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { cn } from '@/shared/lib/cn';
 
 export type TextSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | '3xl';
-export type TextTone = 'default' | 'muted' | 'subtle' | 'danger' | 'success' | 'warning' | 'area' | 'onBrand';
+export type TextTone = 'default' | 'muted' | 'subtle' | 'danger' | 'success' | 'warning' | 'area' | 'onAccent' | 'inherit';
 export type TextWeight = 'normal' | 'medium' | 'semibold' | 'bold' | 'extrabold';
 
 const SIZE_CLASS: Readonly<Record<TextSize, string>> = {
@@ -18,13 +18,14 @@ const SIZE_CLASS: Readonly<Record<TextSize, string>> = {
 
 const TONE_CLASS: Readonly<Record<TextTone, string>> = {
 	default: 'cf:text-ink',
+	inherit: '',
 	muted: 'cf:text-muted',
 	subtle: 'cf:text-subtle',
-	danger: 'cf:text-rose-ink',
-	success: 'cf:text-teal-ink',
-	warning: 'cf:text-flame-ink',
+	danger: 'cf:text-danger-ink',
+	success: 'cf:text-ok-ink',
+	warning: 'cf:text-warn-ink',
 	area: 'cf:text-area-ink',
-	onBrand: 'cf:text-on-brand',
+	onAccent: 'cf:text-on-accent',
 };
 
 const WEIGHT_CLASS: Readonly<Record<TextWeight, string>> = {

@@ -23,9 +23,9 @@ const TONE_CLASS = {
 	inherit: '',
 	muted: 'cf:text-muted',
 	area: 'cf:text-area',
-	danger: 'cf:text-rose',
-	success: 'cf:text-teal',
-	warning: 'cf:text-flame',
+	danger: 'cf:text-danger',
+	success: 'cf:text-ok',
+	warning: 'cf:text-warn',
 } as const;
 
 /**
@@ -40,7 +40,7 @@ export function Icon(props: IconProps): ReactElement {
 			aria-hidden="true"
 			strokeWidth={1.9}
 			className={cn(
-				'cf:shrink-0',
+				'cf:block cf:shrink-0',
 				SIZE_CLASS[props.size ?? 'md'],
 				TONE_CLASS[props.tone ?? 'inherit'],
 				props.mirror === true && 'cf:rtl:-scale-x-100',

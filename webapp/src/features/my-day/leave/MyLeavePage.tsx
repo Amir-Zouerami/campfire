@@ -32,11 +32,11 @@ export function MyLeavePage(): ReactElement {
 						<QueryView query={mine}>
 							{leaves => (
 								<>
+									<Section eyebrow={t('myDay.leave.request.eyebrow')} title={t('myDay.leave.request.title')}>
+										<NewLeaveRequest leaveTypes={leaveTypes} activeLeaves={leaves} />
+									</Section>
 									<Section divided eyebrow={t('myDay.leave.active.eyebrow')} title={t('myDay.leave.active.title')}>
 										<ActiveLeaveList leaves={leaves} leaveTypes={leaveTypes} />
-									</Section>
-									<Section divided eyebrow={t('myDay.leave.request.eyebrow')} title={t('myDay.leave.request.title')}>
-										<NewLeaveRequest leaveTypes={leaveTypes} activeLeaves={leaves} />
 									</Section>
 								</>
 							)}

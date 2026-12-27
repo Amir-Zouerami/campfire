@@ -87,7 +87,7 @@ export function BarChart(props: BarChartProps): ReactElement {
 									width={barWidth}
 									height={BASELINE - top}
 									rx="8"
-									className={bar.tone === 'highlight' ? 'cf:fill-flame' : 'cf:fill-brand'}
+									className={bar.tone === 'highlight' ? 'cf:fill-flame' : 'cf:fill-accent'}
 								/>
 								<text x={centre} y={top - 7} textAnchor="middle" fontSize="12" fontWeight="700" className="cf:fill-ink">
 									{bar.valueLabel}

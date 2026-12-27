@@ -183,7 +183,7 @@ function TimeReportBody(props: TimeReportBodyProps): ReactElement {
 			</Section>
 
 			<Section divided>
-				<ListRows label={t('reports.time.rows.title')}>
+				<ListRows scroll="tall" label={t('reports.time.rows.title')}>
 					{sorted.map(row => (
 						<ListRow
 							key={row.key}

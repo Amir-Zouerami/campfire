@@ -98,7 +98,7 @@ export function RuntimePage(): ReactElement {
 									<Text as="p" tone="muted">
 										{reasonDescription(t, result.reason)}
 									</Text>
-									<ListRows label={t('teamReview.runtime.message.eyebrow')}>
+									<ListRows scroll="tall" label={t('teamReview.runtime.message.eyebrow')}>
 										{decisionSignals(t, result).map(signal => (
 											<ListRow
 												key={signal.label}
@@ -122,7 +122,7 @@ export function RuntimePage(): ReactElement {
 										description={t('teamReview.runtime.offDays.empty.description')}
 									/>
 								) : (
-									<ListRows label={t('teamReview.runtime.offDays.title')}>
+									<ListRows scroll="tall" label={t('teamReview.runtime.offDays.title')}>
 										{[...result.globalOffDays, ...result.workspaceOffDays].map(offDay => (
 											<ListRow
 												key={offDay.id}
@@ -142,7 +142,7 @@ export function RuntimePage(): ReactElement {
 										description={t('teamReview.runtime.leave.empty.description')}
 									/>
 								) : (
-									<ListRows label={t('teamReview.runtime.leave.title')}>
+									<ListRows scroll="tall" label={t('teamReview.runtime.leave.title')}>
 										{result.approvedLeaves.map(item => (
 											<ListRow
 												key={item.leaveRequest.id}

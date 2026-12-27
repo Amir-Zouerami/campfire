@@ -20,7 +20,7 @@ type SearchInputProps = {
 export function SearchInput(props: SearchInputProps): ReactElement {
 	return (
 		<div className="cf:relative cf:w-full">
-			<span className="cf:pointer-events-none cf:absolute cf:inset-y-0 cf:start-3.5 cf:flex cf:items-center cf:text-subtle">
+			<span className="cf:pointer-events-none cf:absolute cf:inset-y-0 cf:start-3 cf:flex cf:items-center cf:text-subtle">
 				<Icon icon={Search} size="sm" />
 			</span>
 			<input
@@ -29,7 +29,7 @@ export function SearchInput(props: SearchInputProps): ReactElement {
 				placeholder={props.placeholder}
 				aria-label={props.label ?? props.placeholder}
 				autoComplete="off"
-				className={cn(CONTROL_CLASS, 'cf:h-11 cf:ps-10')}
+				className={cn(CONTROL_CLASS, 'cf:h-[38px] cf:ps-9')}
 				onChange={event => props.onChange(event.target.value)}
 			/>
 		</div>

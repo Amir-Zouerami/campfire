@@ -31,7 +31,7 @@ export function ListRow(props: ListRowProps): ReactElement {
 					{props.title}
 				</Text>
 				{props.subtitle !== undefined && (
-					<Text as="div" size="sm" tone="muted" truncate>
+					<Text as="div" size="sm" tone="muted">
 						{props.subtitle}
 					</Text>
 				)}
@@ -53,9 +53,9 @@ export function ListRow(props: ListRowProps): ReactElement {
 					aria-current={props.selected === true ? 'true' : undefined}
 					onClick={props.onSelect}
 					className={cn(
-						'cf:m-0 cf:flex cf:w-full cf:cursor-pointer cf:appearance-none cf:items-center cf:gap-3.5 cf:rounded-control cf:border-0 cf:bg-transparent cf:px-2.5 cf:py-3 cf:text-start cf:transition-colors',
-						'cf:focus-visible:outline-2 cf:focus-visible:outline-offset-1 cf:focus-visible:outline-area',
-						props.selected === true ? 'cf:bg-area-soft' : 'cf:hover:bg-sunken',
+						'cf:m-0 cf:flex cf:w-full cf:cursor-pointer cf:appearance-none cf:items-center cf:gap-3.5 cf:rounded-[10px] cf:border-0 cf:bg-transparent cf:px-2.5 cf:py-3 cf:text-start cf:transition-colors',
+						'cf:focus-visible:outline-2 cf:focus-visible:outline-offset-1 cf:focus-visible:outline-accent',
+						props.selected === true ? 'cf:bg-accent-soft' : 'cf:hover:bg-sunken',
 					)}
 				>
 					{body}
@@ -64,19 +64,26 @@ export function ListRow(props: ListRowProps): ReactElement {
 		);
 	}
 
-	return <li className="cf:flex cf:items-center cf:gap-3.5 cf:border-b cf:border-line cf:py-3.5">{body}</li>;
+	return <li className="cf:flex cf:items-center cf:gap-3.5 cf:border-b cf:border-line cf:px-1.5 cf:py-3">{body}</li>;
 }
 
 /**
  * ListRows is the ruled list container for ListRow items.
  */
-export function ListRows(props: { readonly children: ReactNode; readonly label?: string; readonly scroll?: boolean }): ReactElement {
+export function ListRows(props: {
+	readonly children: ReactNode;
+	readonly label?: string;
+	readonly scroll?: boolean | 'tall' | 'fixed' | 'page';
+}): ReactElement {
 	return (
 		<ul
 			aria-label={props.label}
 			className={cn(
-				'cf:m-0 cf:flex cf:list-none cf:flex-col cf:border-t cf:border-line cf:p-0',
+				'cf:m-0 cf:flex cf:list-none cf:flex-col cf:p-0',
 				props.scroll === true && 'cf:max-h-56 cf:overflow-y-auto',
+				props.scroll === 'tall' && 'cf:max-h-[min(460px,55vh)] cf:overflow-y-auto',
+				props.scroll === 'fixed' && 'cf:h-72 cf:overflow-y-auto',
+				props.scroll === 'page' && 'cf:max-h-[max(320px,calc(100vh-390px))] cf:overflow-y-auto',
 			)}
 		>
 			{props.children}

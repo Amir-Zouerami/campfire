@@ -34,8 +34,12 @@ export function TextArea(props: TextAreaProps): ReactElement {
 			disabled={props.disabled}
 			maxLength={props.maxLength}
 			aria-label={props.label}
-			dir={props.ltr === true ? 'ltr' : props.userContent === true ? 'auto' : undefined}
-			className={cn(CONTROL_CLASS, 'cf:resize-none cf:py-2.5 cf:leading-relaxed cf:[field-sizing:content] cf:max-h-72')}
+			dir={props.ltr === true ? 'ltr' : props.userContent === true && props.value !== '' ? 'auto' : undefined}
+			className={cn(
+				CONTROL_CLASS,
+				'cf:max-h-72 cf:min-h-24 cf:resize-y cf:py-2.5 cf:leading-relaxed cf:[field-sizing:content]',
+				props.ltr === true && 'cf:rtl:text-right',
+			)}
 			onChange={event => props.onChange(event.target.value)}
 			onBlur={props.onBlur}
 		/>

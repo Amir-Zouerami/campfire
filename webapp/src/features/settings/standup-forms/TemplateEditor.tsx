@@ -186,7 +186,7 @@ export function TemplateEditor(props: TemplateEditorProps): ReactElement {
 						description={t('settings.standups.questions.empty.description')}
 					/>
 				) : (
-					<ListRows label={t('settings.standups.questions.title')}>
+					<ListRows scroll="tall" label={t('settings.standups.questions.title')}>
 						{questions.map(item => (
 							<ListRow
 								key={item.id}
@@ -231,7 +231,7 @@ export function TemplateEditor(props: TemplateEditorProps): ReactElement {
 						description={t('settings.standups.schedules.empty.description')}
 					/>
 				) : (
-					<ListRows label={t('settings.standups.schedules.library.title')}>
+					<ListRows scroll="tall" label={t('settings.standups.schedules.library.title')}>
 						{schedules.map(item => (
 							<ListRow
 								key={item.id}

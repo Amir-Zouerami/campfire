@@ -26,7 +26,7 @@ export function LinkButton(props: LinkButtonProps): ReactElement {
 			onClick={props.onClick}
 			className={cn(
 				'cf:cursor-pointer cf:rounded-sm cf:border-0 cf:bg-transparent cf:p-0 cf:text-[13px] cf:font-bold cf:hover:underline',
-				'cf:focus-visible:outline-2 cf:focus-visible:outline-offset-2 cf:focus-visible:outline-area cf:disabled:opacity-50',
+				'cf:focus-visible:outline-2 cf:focus-visible:outline-offset-2 cf:focus-visible:outline-accent cf:disabled:opacity-50',
 				TONE_CLASS[props.tone ?? 'area'],
 			)}
 		>

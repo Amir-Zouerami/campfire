@@ -5,7 +5,7 @@ import { isSelectableLeaveType } from '@/shared/data/leave';
 import { submitForm, useAppForm } from '@/shared/forms';
 import { useI18n } from '@/shared/i18n';
 import { useToday } from '@/shared/session';
-import { EmptyState } from '@/shared/ui';
+import { EmptyState, Stack } from '@/shared/ui';
 import type { LeaveType, PendingLeaveRequest } from '@/shared/types/domain';
 
 import { emptyLeaveDraft, leaveDraftSchema } from '@/shared/data/leaveDraft';
@@ -48,18 +48,22 @@ export function NewLeaveRequest(props: NewLeaveRequestProps): ReactElement {
 				submitForm(form);
 			}}
 		>
-			<LeaveRequestFields
-				form={form}
-				leaveTypes={props.leaveTypes}
-				ownLeaves={props.activeLeaves}
-				ignoreLeaveID={undefined}
-				keepTypeID={undefined}
-				t={t}
-				today={today}
-			/>
-			<form.AppForm>
-				<form.SubmitButton icon={Send} label={t('myDay.leave.action.request')} />
-			</form.AppForm>
+			<Stack gap={5}>
+				<LeaveRequestFields
+					form={form}
+					leaveTypes={props.leaveTypes}
+					ownLeaves={props.activeLeaves}
+					ignoreLeaveID={undefined}
+					keepTypeID={undefined}
+					t={t}
+					today={today}
+				/>
+				<div>
+					<form.AppForm>
+						<form.SubmitButton icon={Send} label={t('myDay.leave.action.request')} />
+					</form.AppForm>
+				</div>
+			</Stack>
 		</form>
 	);
 }

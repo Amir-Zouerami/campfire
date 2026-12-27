@@ -65,7 +65,7 @@ export function StandupFormsPage(): ReactElement {
 										description={t('settings.standups.forms.empty.description')}
 									/>
 								) : (
-									<ListRows label={t('settings.standups.forms.library.title')}>
+									<ListRows scroll="tall" label={t('settings.standups.forms.library.title')}>
 										{sortTemplates(config.templates).map(item => {
 											const questions = config.questions.filter(question => question.templateId === item.id).length;
 											const schedules = config.schedules.filter(schedule => schedule.templateId === item.id).length;

@@ -67,7 +67,7 @@ export function ApprovalsPage(): ReactElement {
 										<Text uppercase tone="muted">
 											{t(group.title)}
 										</Text>
-										<ListRows label={t(group.title)}>
+										<ListRows scroll="tall" label={t(group.title)}>
 											{items.map(item => (
 												<ListRow
 													key={item.key}

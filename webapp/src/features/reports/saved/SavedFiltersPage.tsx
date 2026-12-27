@@ -229,7 +229,7 @@ export function SavedFiltersPage(): ReactElement {
 						empty={{ title: t('reports.saved.empty.title'), description: t('reports.saved.empty.description') }}
 					>
 						{list => (
-							<ListRows label={t('reports.saved.library.title')}>
+							<ListRows scroll="tall" label={t('reports.saved.library.title')}>
 								{list.map(filter => (
 									<ListRow
 										key={filter.id}

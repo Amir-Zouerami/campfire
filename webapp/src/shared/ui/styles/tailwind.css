@@ -50,18 +50,24 @@
 
 	--font-sans: 'Campfire Sans', 'Campfire Vazirmatn', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-	--color-canvas: #f3f5f9;
+	--color-canvas: #f6f7fa;
 	--color-surface: #ffffff;
-	--color-sunken: #eef1f8;
-	--color-ink: #121a33;
-	--color-muted: #4f5b78;
+	--color-sunken: #eef0f5;
+	--color-field: #eef0f5;
+	--color-ink: #14192b;
+	--color-muted: #586079;
 	--color-subtle: #6b7694;
-	--color-line: #dde2ee;
-	--color-line-strong: #c5ccdf;
-	--color-brand: #121a33;
-	--color-brand-hover: #1f2a4a;
-	--color-on-brand: #ffffff;
-	--color-overlay: rgb(11 16 32 / 0.55);
+	--color-line: #e3e6ee;
+	--color-line-strong: #cdd2df;
+	--color-overlay: rgb(255 255 255 / 0.8);
+
+	/* The single interface accent. The four area colours below only tell sections apart. */
+	--color-accent: #2f5fe6;
+	--color-accent-soft: #e6edff;
+	--color-accent-ink: #2349b8;
+	--color-on-accent: #ffffff;
+	--color-send-a: #3b6cf0;
+	--color-send-b: #7c4dff;
 
 	--color-blue: #2b5fe8;
 	--color-blue-soft: #e4eafb;
@@ -79,14 +85,31 @@
 	--color-flame-soft: #fff4e8;
 	--color-flame-ink: #b4570f;
 
-	--radius-control: 10px;
-	--radius-panel: 14px;
+	--color-ok: #16a34a;
+	--color-ok-soft: #dcfce7;
+	--color-ok-ink: #15803d;
+	--color-warn: #d97706;
+	--color-warn-soft: #fef3c7;
+	--color-warn-ink: #b45309;
+	--color-danger: #e11d48;
+	--color-danger-soft: #ffe4e6;
+	--color-danger-ink: #be123c;
+	--color-info: #2563eb;
+	--color-info-soft: #dbeafe;
+	--color-info-ink: #1d4ed8;
 
-	--color-shadow: rgb(18 26 51 / 0.18);
-	--color-shadow-ring: rgb(18 26 51 / 0.06);
-	--color-shadow-deep: rgb(11 16 32 / 0.35);
+	--radius-field: 8px;
+	--radius-control: 9px;
+	--radius-panel: 14px;
+	--radius-dialog: 16px;
+
+	--color-shadow: rgb(18 26 51 / 0.14);
+	--color-shadow-ring: rgb(18 26 51 / 0.04);
+	--color-shadow-deep: rgb(11 16 32 / 0.28);
 
 	--shadow-popover: 0 14px 40px var(--cf-color-shadow), 0 0 0 1px var(--cf-color-shadow-ring);
+	--shadow-ring: 0 0 0 3px color-mix(in srgb, var(--cf-color-accent) 24%, transparent);
+	--shadow-ring-danger: 0 0 0 3px color-mix(in srgb, var(--cf-color-danger) 26%, transparent);
 	--shadow-modal: 0 30px 80px var(--cf-color-shadow-deep);
 }
 

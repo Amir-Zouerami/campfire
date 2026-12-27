@@ -5,7 +5,7 @@ import * as z from 'zod/mini';
 
 import { msg, submitForm, useAppForm } from '@/shared/forms';
 import { useI18n } from '@/shared/i18n';
-import { addDays, formatDate } from '@/shared/lib/date';
+import { addDays } from '@/shared/lib/date';
 import { useToday, useWorkspaceID } from '@/shared/session';
 import {
 	ConfirmDialog,
@@ -41,7 +41,7 @@ const schema = z.object({
  * TimeLogPage records time against tasks and lists the most recent entries.
  */
 export function TimeLogPage(): ReactElement {
-	const { t, formatDuration, locale } = useI18n();
+	const { t, formatDuration, formatDate } = useI18n();
 	const workspaceID = useWorkspaceID();
 	const today = useToday();
 	const tasks = useMyTasks(false);
@@ -83,7 +83,7 @@ export function TimeLogPage(): ReactElement {
 		{
 			key: 'date',
 			header: t('myDay.time.table.column.date'),
-			render: entry => <Text tone="muted">{formatDate(entry.entryDate, locale)}</Text>,
+			render: entry => <Text tone="muted">{formatDate(entry.entryDate)}</Text>,
 		},
 		{
 			key: 'duration',

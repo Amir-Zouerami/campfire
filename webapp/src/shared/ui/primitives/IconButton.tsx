@@ -6,7 +6,7 @@ import { cn } from '@/shared/lib/cn';
 import { Icon } from './Icon';
 
 /** `lg` matches the height of a form control, for buttons that sit beside one. */
-const SIZE_CLASS = { sm: 'cf:size-8', md: 'cf:size-[38px]', lg: 'cf:size-11' } as const;
+const SIZE_CLASS = { sm: 'cf:size-[30px]', md: 'cf:size-9', lg: 'cf:size-[38px]' } as const;
 
 type IconButtonProps = {
 	readonly icon: LucideIcon;
@@ -34,11 +34,11 @@ export function IconButton(props: IconButtonProps): ReactElement {
 			onClick={props.onClick}
 			className={cn(
 				'cf:inline-grid cf:shrink-0 cf:cursor-pointer cf:place-items-center cf:rounded-control cf:text-muted cf:transition-colors',
-				'cf:hover:bg-sunken cf:hover:text-ink cf:focus-visible:outline-2 cf:focus-visible:outline-offset-2 cf:focus-visible:outline-area',
+				'cf:hover:bg-sunken cf:hover:text-ink cf:focus-visible:outline-2 cf:focus-visible:outline-offset-2 cf:focus-visible:outline-accent',
 				'cf:disabled:cursor-not-allowed cf:disabled:opacity-50',
 				SIZE_CLASS[props.size ?? 'md'],
 				(props.variant ?? 'outline') === 'outline'
-					? 'cf:border cf:border-line cf:bg-surface'
+					? 'cf:border cf:border-line-strong cf:bg-transparent'
 					: 'cf:border cf:border-transparent cf:bg-transparent',
 			)}
 		>

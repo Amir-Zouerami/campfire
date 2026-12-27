@@ -15,17 +15,17 @@ type StatProps = {
  */
 export function Stat(props: StatProps): ReactElement {
 	return (
-		<div className="cf:flex cf:flex-col cf:gap-0.5">
-			<span className="cf:text-xs cf:font-extrabold cf:tracking-[0.09em] cf:text-muted cf:uppercase">{props.label}</span>
+		<div className="cf:flex cf:flex-col cf:gap-0.5 cf:min-w-0 cf:rounded-xl cf:border cf:border-line cf:px-4 cf:py-3.5">
+			<span className="cf:text-xs cf:text-muted">{props.label}</span>
 			<span
 				className={cn(
-					'cf:text-[32px] cf:leading-tight cf:font-extrabold cf:tracking-tight cf:tabular-nums',
+					'cf:text-[26px] cf:leading-tight cf:font-extrabold cf:tracking-[-0.03em] cf:tabular-nums',
 					props.emphasis === true ? 'cf:text-area-ink' : 'cf:text-ink',
 				)}
 			>
 				{props.value}
 			</span>
-			{props.caption !== undefined && <span className="cf:text-[13px] cf:text-muted">{props.caption}</span>}
+			{props.caption !== undefined && <span className="cf:text-xs cf:text-muted">{props.caption}</span>}
 		</div>
 	);
 }

@@ -47,9 +47,9 @@ export function TextInput({ ref, ...props }: TextInputProps): ReactElement {
 			autoFocus={props.autoFocus}
 			maxLength={props.maxLength}
 			aria-label={props.label}
-			dir={props.ltr === true ? 'ltr' : props.userContent === true ? 'auto' : undefined}
+			dir={props.ltr === true ? 'ltr' : props.userContent === true && props.value !== '' ? 'auto' : undefined}
 			autoComplete="off"
-			className={cn(CONTROL_CLASS, 'cf:h-11', props.ltr === true && 'cf:text-start')}
+			className={cn(CONTROL_CLASS, 'cf:h-[38px]', props.ltr === true && 'cf:rtl:text-right')}
 			onChange={event => props.onChange(event.target.value)}
 			onBlur={props.onBlur}
 			onKeyDown={props.onKeyDown}

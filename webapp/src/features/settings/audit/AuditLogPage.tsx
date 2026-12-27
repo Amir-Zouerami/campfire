@@ -71,7 +71,7 @@ export function AuditLogPage(): ReactElement {
 			>
 				{entries => (
 					<Section divided eyebrow={t('settings.audit.entries.eyebrow')} title={t('settings.audit.entries.title')}>
-						<ListRows label={t('settings.audit.entries.title')}>
+						<ListRows scroll="page" label={t('settings.audit.entries.title')}>
 							{entries.map(entry => (
 								<ListRow
 									key={entry.id}
@@ -80,12 +80,14 @@ export function AuditLogPage(): ReactElement {
 										<Inline gap={2} wrap>
 											<span>{t('settings.audit.entry.actor', { actor: '' })}</span>
 											<UserName userID={entry.actorUserId} />
-											<span>· {formatTimestamp(entry.createdAt)}</span>
+											<span>·</span>
+											<span dir="auto">{formatTimestamp(entry.createdAt)}</span>
 										</Inline>
 									}
 									detail={
 										Object.keys(entry.metadata).length === 0 ? undefined : (
 											<DescriptionList
+												compact
 												items={Object.entries(entry.metadata).map(([key, value]) => ({
 													term: auditLabel(key, t),
 													detail: <span dir="auto">{value}</span>,

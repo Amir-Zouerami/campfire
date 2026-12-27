@@ -5,10 +5,10 @@ import { cn } from '@/shared/lib/cn';
 import { initialsOf, stableIndex } from '@/shared/lib/initials';
 
 const SIZE_CLASS = {
-	xs: 'cf:size-6 cf:text-[10px]',
+	xs: 'cf:size-6 cf:rounded-lg cf:text-[10px]',
 	sm: 'cf:size-8 cf:text-[11px]',
 	md: 'cf:size-[38px] cf:text-xs',
-	lg: 'cf:size-12 cf:text-sm',
+	lg: 'cf:size-12 cf:rounded-[13px] cf:text-sm',
 } as const;
 
 const TINTS = [
@@ -39,7 +39,7 @@ export function Avatar(props: AvatarProps): ReactElement {
 			role="img"
 			aria-label={props.name}
 			className={cn(
-				'cf:inline-grid cf:shrink-0 cf:place-items-center cf:overflow-hidden cf:rounded-full cf:font-bold',
+				'cf:inline-grid cf:shrink-0 cf:place-items-center cf:overflow-hidden cf:rounded-[10px] cf:font-extrabold',
 				SIZE_CLASS[props.size ?? 'md'],
 				TINTS[stableIndex(props.userID ?? props.name, TINTS.length)],
 			)}

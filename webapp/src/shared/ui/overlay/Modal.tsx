@@ -43,11 +43,11 @@ export function Modal(props: ModalProps): ReactElement {
 	return (
 		<Dialog.Root open={props.open} onOpenChange={open => !open && props.onClose()}>
 			<Dialog.Portal container={container}>
-				<Dialog.Backdrop className="cf:fixed cf:inset-0 cf:z-[99998] cf:bg-overlay cf:transition-opacity cf:data-ending-style:opacity-0 cf:data-starting-style:opacity-0" />
+				<Dialog.Backdrop className="cf:fixed cf:inset-0 cf:z-[99998] cf:bg-overlay cf:backdrop-blur-[6px] cf:transition-opacity cf:data-ending-style:opacity-0 cf:data-starting-style:opacity-0" />
 				<Dialog.Viewport className="cf:fixed cf:inset-0 cf:z-[99999] cf:grid cf:place-items-center cf:p-4">
 					<Dialog.Popup
 						className={cn(
-							'cf:flex cf:max-h-full cf:max-w-full cf:flex-col cf:overflow-hidden cf:rounded-[20px] cf:bg-canvas cf:text-ink cf:shadow-modal cf:outline-none',
+							'cf:flex cf:max-h-full cf:max-w-full cf:flex-col cf:overflow-hidden cf:rounded-dialog cf:border cf:border-line-strong cf:bg-surface cf:text-ink cf:shadow-modal cf:outline-none',
 							'cf:transition-[opacity,transform] cf:data-ending-style:scale-[0.98] cf:data-ending-style:opacity-0 cf:data-starting-style:scale-[0.98] cf:data-starting-style:opacity-0',
 							SIZE_CLASS[size],
 						)}
@@ -55,7 +55,7 @@ export function Modal(props: ModalProps): ReactElement {
 						{size === 'app' ? (
 							<Dialog.Title className="cf:sr-only">{props.title}</Dialog.Title>
 						) : (
-							<header className="cf:flex cf:items-start cf:justify-between cf:gap-4 cf:border-b cf:border-line cf:bg-surface cf:px-6 cf:py-5">
+							<header className="cf:flex cf:items-start cf:justify-between cf:gap-4 cf:bg-surface cf:px-[22px] cf:pt-[22px] cf:pb-1">
 								<div className="cf:flex cf:flex-col cf:gap-1">
 									<Dialog.Title className={props.hideTitle === true ? 'cf:sr-only' : 'cf:m-0'}>
 										<Heading level={2}>{props.title}</Heading>
@@ -66,17 +66,15 @@ export function Modal(props: ModalProps): ReactElement {
 										</Dialog.Description>
 									)}
 								</div>
-								<Dialog.Close render={<IconButton icon={X} label={t('common.close')} variant="ghost" />} />
+								<Dialog.Close render={<IconButton icon={X} label={t('common.close')} variant="ghost" size="sm" />} />
 							</header>
 						)}
 						<DialogBody onSubmit={props.onSubmit}>
-							<div className={cn('cf:min-h-0 cf:flex-1 cf:overflow-y-auto cf:bg-surface', size !== 'app' && 'cf:px-6 cf:py-5')}>
+							<div className={cn('cf:min-h-0 cf:flex-1 cf:overflow-y-auto cf:bg-surface', size !== 'app' && 'cf:px-[22px] cf:py-4')}>
 								{props.children}
 							</div>
 							{props.footer !== undefined && (
-								<footer className="cf:flex cf:justify-end cf:gap-3 cf:border-t cf:border-line cf:bg-surface cf:px-6 cf:py-4">
-									{props.footer}
-								</footer>
+								<footer className="cf:flex cf:justify-end cf:gap-2 cf:bg-surface cf:px-[22px] cf:pt-1 cf:pb-[22px]">{props.footer}</footer>
 							)}
 						</DialogBody>
 					</Dialog.Popup>

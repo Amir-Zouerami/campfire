@@ -19,9 +19,9 @@ export function ProgressBar(props: ProgressBarProps): ReactElement {
 			aria-valuemin={0}
 			aria-valuemax={100}
 			aria-valuenow={percent}
-			className="cf:h-1.5 cf:w-full cf:overflow-hidden cf:rounded-full cf:bg-line"
+			className="cf:h-1.5 cf:w-full cf:overflow-hidden cf:rounded-full cf:bg-sunken"
 		>
-			<div className="cf:h-full cf:rounded-full cf:bg-brand" style={{ width: `${percent}%` }} />
+			<div className="cf:h-full cf:rounded-full cf:bg-accent" style={{ width: `${percent}%` }} />
 		</div>
 	);
 }

@@ -62,7 +62,7 @@ export function WeekGrid(props: WeekGridProps): ReactElement {
 				{props.days.map(day => (
 					<span key={day.key} role="columnheader" className="cf:pb-2.5 cf:text-center cf:text-xs cf:font-semibold cf:text-muted">
 						{day.label}
-						<span className={cn('cf:block cf:text-[17px] cf:font-bold', day.today === true ? 'cf:text-flame-ink' : 'cf:text-ink')}>
+						<span className={cn('cf:block cf:text-[17px] cf:font-bold', day.today === true ? 'cf:text-accent-ink' : 'cf:text-ink')}>
 							{day.sublabel}
 						</span>
 					</span>
@@ -78,8 +78,8 @@ export function WeekGrid(props: WeekGridProps): ReactElement {
 						<span
 							key={day.key}
 							className={cn(
-								day.off === true && 'cf:bg-[repeating-linear-gradient(135deg,#eceff6_0_6px,#f7f8fc_6px_12px)]',
-								day.today === true && 'cf:bg-flame/10',
+								day.off === true && 'cf:bg-[repeating-linear-gradient(135deg,transparent_0_6px,var(--cf-color-sunken)_6px_12px)]',
+								day.today === true && 'cf:bg-accent/10',
 							)}
 						/>
 					))}
@@ -103,8 +103,8 @@ export function WeekGrid(props: WeekGridProps): ReactElement {
 								className={cn(
 									'cf:mx-0.5 cf:flex cf:h-7 cf:items-center cf:truncate cf:rounded-full cf:px-3 cf:text-[12.5px] cf:font-semibold',
 									span.variant === 'solid'
-										? 'cf:bg-blue cf:text-on-brand'
-										: 'cf:border-[1.5px] cf:border-dashed cf:border-blue cf:bg-canvas cf:text-blue-ink',
+										? 'cf:bg-accent cf:text-on-accent'
+										: 'cf:border-[1.5px] cf:border-dashed cf:border-accent cf:bg-surface cf:text-accent-ink',
 								)}
 							>
 								{span.label}
