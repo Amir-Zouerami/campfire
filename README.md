@@ -59,15 +59,13 @@
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/availability-dark.png" alt="Availability: who is out today and this week, in the dark theme" width="900" />
+  <img src="docs/screenshots/availability-dark.png" alt="Availability: who is out today and this week, in the dark theme" width="620" />
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/weekly-light.png" alt="Weekly report preview in the light theme" width="900" />
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/standups-dark-fa.png" alt="Team standups in Persian with right-to-left layout" width="900" />
+  <img src="docs/screenshots/weekly-light.png" alt="Weekly report preview in the light theme" width="305" />
+  &nbsp;
+  <img src="docs/screenshots/standups-dark-fa.png" alt="Team standups in Persian with right-to-left layout" width="305" />
 </p>
 
 ---
